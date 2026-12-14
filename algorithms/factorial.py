@@ -39,6 +39,7 @@ def trace_factorial_recursive(n: int) -> dict[str, Any]:
             {
                 "action": "call",
                 "k": k,
+                "line": 1 if k == n else 4,
                 "message": f"factorial({k}) chaqirildi va stekka qo'shildi.",
                 "stack": [dict(item) for item in stack],
             }
@@ -52,6 +53,7 @@ def trace_factorial_recursive(n: int) -> dict[str, Any]:
                     "action": "base",
                     "k": k,
                     "value": 1,
+                    "line": 3,
                     "message": f"Tayanch holat: {k}! = 1. Endi stekdan orqaga qaytamiz.",
                     "stack": [dict(item) for item in stack],
                 }
@@ -68,6 +70,7 @@ def trace_factorial_recursive(n: int) -> dict[str, Any]:
                 "action": "return",
                 "k": k,
                 "value": val,
+                "line": 4,
                 "message": f"factorial({k}) = {k} * {sub_val} = {val} qaytarildi.",
                 "stack": [dict(item) for item in stack],
             }
@@ -81,6 +84,7 @@ def trace_factorial_recursive(n: int) -> dict[str, Any]:
             "action": "done",
             "k": n,
             "value": result,
+            "line": 4,
             "message": f"Tayyor! {n}! = {result}. Stek bo'shadi.",
             "stack": [],
         }
@@ -104,6 +108,7 @@ def trace_factorial_iterative(n: int) -> dict[str, Any]:
             "step": 0,
             "i": None,
             "result": 1,
+            "line": 2,
             "message": "Boshlang'ich qiymat: natija = 1",
         }
     ]
@@ -116,6 +121,7 @@ def trace_factorial_iterative(n: int) -> dict[str, Any]:
                 "i": i,
                 "prev": prev,
                 "result": result,
+                "line": 4,
                 "message": f"i = {i}: natija = {prev} * {i} = {result}",
             }
         )

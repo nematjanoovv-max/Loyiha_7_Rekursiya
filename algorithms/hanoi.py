@@ -93,6 +93,7 @@ def trace_hanoi(n: int, mode: str = "recursive") -> dict[str, Any]:
         {
             "step": 0,
             "move": None,
+            "line": 1,
             "message": f"Boshlang'ich holat: {n} ta disk A ustunida.",
             "pegs": {k: list(v) for k, v in pegs.items()},
         }
@@ -105,10 +106,15 @@ def trace_hanoi(n: int, mode: str = "recursive") -> dict[str, Any]:
         if pegs[mv["to"]] and pegs[mv["to"]][-1] < disk:
             raise RuntimeError("Katta diskni kichik disk ustiga qo'yib bo'lmaydi.")
         pegs[mv["to"]].append(disk)
+        if mode == "recursive":
+            active_line = 3 if mv["disk"] == 1 else 6
+        else:
+            active_line = 5
         frames.append(
             {
                 "step": idx,
                 "move": mv,
+                "line": active_line,
                 "message": f"{idx}-qadam: {mv['disk']}-disk {mv['from']} ustundan {mv['to']} ustunga ko'chirildi.",
                 "pegs": {k: list(v) for k, v in pegs.items()},
             }

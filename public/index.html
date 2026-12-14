@@ -484,6 +484,42 @@
       background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(56, 189, 248, 0.08));
       border: 1px solid rgba(251, 113, 133, 0.35);
     }
+
+    /* Python code viewer */
+    .py-code {
+      margin-top: 12px;
+      background: #090f1d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+    }
+
+    .py-line {
+      display: flex;
+      gap: 10px;
+      padding: 3px 12px;
+      color: #94a3b8;
+      white-space: pre;
+      border-left: 3px solid transparent;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .py-line.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: #ffffff;
+      border-left-color: var(--blue);
+      font-weight: 600;
+    }
+
+    .py-ln {
+      color: #475569;
+      user-select: none;
+      min-width: 14px;
+      text-align: right;
+    }
   </style>
 </head>
 <body>
@@ -531,11 +567,13 @@
           <h3 class="col-title">Rekursiya (Stek qutilari)</h3>
           <p class="col-sub">Avval <code>1!</code> gacha pastga tushadi, keyin orqaga qaytib ko‘paytiradi.</p>
           <div class="stage-box stack-dir" id="fact-stack"></div>
+          <div class="py-code" id="fact-code-rec"></div>
         </div>
         <div class="card">
           <h3 class="col-title">Iteratsiya (Oddiy sikl)</h3>
           <p class="col-sub">Quti ochmasdan, chapdan o‘ngga ketma-ket ko‘paytirib boradi.</p>
           <div class="stage-box" id="fact-iter"></div>
+          <div class="py-code" id="fact-code-iter"></div>
         </div>
       </div>
     </section>
@@ -565,22 +603,26 @@
         <div class="repeat-summary" id="fib-repeats"></div>
       </div>
 
-      <div class="card">
-        <h3 class="col-title">1-usul: Rekursiya daraxti</h3>
-        <div class="legend">
-          <span class="legend-item"><span class="dot" style="background:var(--blue)"></span> 1 marta hisoblangan</span>
-          <span class="legend-item"><span class="dot" style="background:var(--red)"></span> Qayta-qayta hisoblangan (ortiqcha ish!)</span>
-          <span class="legend-item"><span class="dot" style="background:#ffffff"></span> Hozirgi qadam</span>
+      <div class="two-col">
+        <div class="card">
+          <h3 class="col-title">1-usul: Rekursiya daraxti</h3>
+          <div class="legend">
+            <span class="legend-item"><span class="dot" style="background:var(--blue)"></span> 1-marta</span>
+            <span class="legend-item"><span class="dot" style="background:var(--red)"></span> Qayta hisob</span>
+            <span class="legend-item"><span class="dot" style="background:#ffffff"></span> Hozirgi</span>
+          </div>
+          <div class="tree-scroll">
+            <svg id="fib-svg" width="540" height="240"></svg>
+          </div>
+          <div class="py-code" id="fib-code-rec"></div>
         </div>
-        <div class="tree-scroll">
-          <svg id="fib-svg" width="540" height="240"></svg>
-        </div>
-      </div>
 
-      <div class="card">
-        <h3 class="col-title">2-usul: Iterativ sikl (atigi bitta qator, takrorlanish yo‘q)</h3>
-        <p class="col-sub">Har bir Fibonachchi soni faqat 1 marta hisoblanadi va oldingi ikkitasidan qo‘shiladi.</p>
-        <div class="seq-row" id="fib-seq"></div>
+        <div class="card">
+          <h3 class="col-title">2-usul: Iterativ sikl (atigi 1 qator)</h3>
+          <p class="col-sub">Har bir Fibonachchi soni faqat 1 marta hisoblanadi.</p>
+          <div class="seq-row" id="fib-seq"></div>
+          <div class="py-code" id="fib-code-iter"></div>
+        </div>
       </div>
     </section>
 
@@ -642,9 +684,10 @@
         </div>
 
         <div class="card">
-          <h3 class="col-title">Bajarilgan harakatlar</h3>
-          <p class="col-sub">Faqat shu paytgacha bo‘lgan qadamlar ko‘rsatiladi.</p>
-          <div class="log-box" id="hanoi-log"></div>
+          <h3 class="col-title">Bajarilgan harakatlar va Python kodi</h3>
+          <p class="col-sub">Faqat shu paytgacha bo‘lgan qadamlar va ishlayotgan kod qatori ko‘rsatiladi.</p>
+          <div class="log-box" id="hanoi-log" style="height:175px;"></div>
+          <div class="py-code" id="hanoi-code"></div>
         </div>
       </div>
     </section>
@@ -690,6 +733,70 @@
       const r = await fetch(url);
       if (!r.ok) throw new Error(await r.text());
       return r.json();
+    }
+
+    const CODE_SNIPPETS = {
+      fact_rec: [
+        "def faktorial_rek(n):",
+        "    if n <= 1:",
+        "        return 1",
+        "    return n * faktorial_rek(n - 1)",
+      ],
+      fact_iter: [
+        "def faktorial_iter(n):",
+        "    natija = 1",
+        "    for i in range(2, n + 1):",
+        "        natija = natija * i",
+        "    return natija",
+      ],
+      fib_rec: [
+        "def fib_rek(n):",
+        "    if n <= 1:",
+        "        return n",
+        "    return fib_rek(n - 1) + fib_rek(n - 2)",
+      ],
+      fib_iter: [
+        "def fib_iter(n):",
+        "    a, b = 0, 1",
+        "    for _ in range(n):",
+        "        a, b = b, a + b",
+        "    return a",
+      ],
+      hanoi_rec: [
+        "def xanoy_rek(n, A, C, B):",
+        "    if n == 1:",
+        "        kochir(A, C)",
+        "        return",
+        "    xanoy_rek(n - 1, A, B, C)",
+        "    kochir(A, C)",
+        "    xanoy_rek(n - 1, B, C, A)",
+      ],
+      hanoi_iter: [
+        "def xanoy_iter(n, A, C, B):",
+        "    juftlik = [(A, C), (A, B), (B, C)]",
+        "    if n % 2 == 0: juftlik[0], juftlik[1] = juftlik[1], juftlik[0]",
+        "    for qadam in range(2**n - 1):",
+        "        qonuniy_kochir(*juftlik[qadam % 3])",
+      ],
+    };
+
+    function renderCode(elId, lines, activeLine) {
+      const box = $(elId);
+      if (!box) return;
+      box.innerHTML = "";
+      lines.forEach((txt, i) => {
+        const ln = i + 1;
+        const row = document.createElement("div");
+        row.className = "py-line" + (ln === activeLine ? " active" : "");
+        const num = document.createElement("span");
+        num.className = "py-ln";
+        num.textContent = ln;
+        const code = document.createElement("span");
+        code.textContent = txt;
+        row.appendChild(num);
+        row.appendChild(code);
+        box.appendChild(row);
+      });
     }
 
     // Tabs
@@ -766,6 +873,11 @@
         div.innerHTML = `<span>${step.message}</span><span class="tag">${step.result}</span>`;
         iterEl.appendChild(div);
       });
+
+      const activeIterStep = fact.itr[shownCount - 1];
+      const iterLine = fact.idx === fact.rec.length - 1 ? 5 : (activeIterStep?.line || 2);
+      renderCode("#fact-code-rec", CODE_SNIPPETS.fact_rec, s.line || 1);
+      renderCode("#fact-code-iter", CODE_SNIPPETS.fact_iter, iterLine);
     }
 
     $("#fact-n").addEventListener("input", loadFact);
@@ -943,6 +1055,11 @@
         box.textContent = `F(${idx}) = ${val}`;
         seqEl.appendChild(box);
       });
+
+      const fibIterLine =
+        iterDone >= fib.itr.sequence.length ? 5 : iterDone <= 2 ? 2 : 4;
+      renderCode("#fib-code-rec", CODE_SNIPPETS.fib_rec, cur.line || 4);
+      renderCode("#fib-code-iter", CODE_SNIPPETS.fib_iter, fibIterLine);
     }
 
     $("#fib-n").addEventListener("input", loadFib);
@@ -1021,6 +1138,7 @@
         $("#hanoi-step").textContent = "0";
         renderHanoiPegs(hanoi.manualPegs, null, true);
         renderHanoiLog([]);
+        $("#hanoi-code").innerHTML = "";
         return;
       }
 
@@ -1081,6 +1199,9 @@
       renderHanoiPegs(f.pegs, f.move, false);
       const doneLogs = hanoi.frames.slice(1, hanoi.idx + 1).map((x) => x.message);
       renderHanoiLog(doneLogs);
+      const mode = $("#hanoi-mode").value;
+      const snippet = mode === "iterative" ? CODE_SNIPPETS.hanoi_iter : CODE_SNIPPETS.hanoi_rec;
+      renderCode("#hanoi-code", snippet, f.line || 1);
     }
 
     $$(".peg").forEach((el) => {

@@ -65,6 +65,7 @@ def trace_fib_tree(n: int) -> dict[str, Any]:
             "depth": depth,
             "children": [],
             "value": None,
+            "line": 3 if k <= 1 else 4,
         }
         nodes.append(node)
 
