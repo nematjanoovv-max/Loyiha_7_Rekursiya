@@ -1,129 +1,110 @@
-"""Xanoy minorasi: rekursiv va iterativ yechimlar hamda harakatlar izi."""
-
-from __future__ import annotations
-
-from typing import Any
+"""Xanoy minorasi: rekursiv va iterativ yechimlar (sodda ko'rinishda)."""
 
 
-def hanoi_recursive(
-    n: int,
-    source: str = "A",
-    target: str = "C",
-    auxiliary: str = "B",
-) -> list[dict[str, Any]]:
-    """Xanoy minorasini rekursiv usulda yechadi va harakatlar ro'yxatini qaytaradi."""
+def hanoi_recursive(n, source="A", target="C", auxiliary="B"):
+    """Disklarni rekursiya bilan source dan target ga ko'chiradi."""
     if n < 1:
         raise ValueError("Disklar soni kamida 1 bo'lishi kerak.")
 
-    moves: list[dict[str, Any]] = []
+    harakatlar = []
 
-    def _move(disks: int, src: str, dst: str, aux: str) -> None:
-        if disks == 1:
-            moves.append({"disk": 1, "from": src, "to": dst})
+    def kochir(disklar, dan, ga, yordamchi):
+        if disklar == 1:
+            harakatlar.append({"disk": 1, "from": dan, "to": ga})
             return
-        _move(disks - 1, src, aux, dst)
-        moves.append({"disk": disks, "from": src, "to": dst})
-        _move(disks - 1, aux, dst, src)
+        kochir(disklar - 1, dan, yordamchi, ga)
+        harakatlar.append({"disk": disklar, "from": dan, "to": ga})
+        kochir(disklar - 1, yordamchi, ga, dan)
 
-    _move(n, source, target, auxiliary)
-    return moves
+    kochir(n, source, target, auxiliary)
+    return harakatlar
 
 
-def hanoi_iterative(
-    n: int,
-    source: str = "A",
-    target: str = "C",
-    auxiliary: str = "B",
-) -> list[dict[str, Any]]:
-    """Xanoy minorasini iterativ usulda (siklli steklar bilan) yechadi."""
+def hanoi_iterative(n, source="A", target="C", auxiliary="B"):
+    """Disklarni sikl (iteratsiya) bilan ko'chiradi."""
     if n < 1:
         raise ValueError("Disklar soni kamida 1 bo'lishi kerak.")
 
-    rods: dict[str, list[int]] = {
+    ustunlar = {
         source: list(range(n, 0, -1)),
         auxiliary: [],
         target: [],
     }
 
-    # Juft disklar soni uchun maqsad va yordamchi ustunlar juftligi almashadi
+    # Disklar soni juft bo'lsa birinchi juftlik almashadi
     if n % 2 == 0:
-        pairs = ((source, auxiliary), (source, target), (auxiliary, target))
+        juftlar = [(source, auxiliary), (source, target), (auxiliary, target)]
     else:
-        pairs = ((source, target), (source, auxiliary), (auxiliary, target))
+        juftlar = [(source, target), (source, auxiliary), (auxiliary, target)]
 
-    total_moves = (1 << n) - 1
-    moves: list[dict[str, Any]] = []
+    harakatlar = []
+    jami_qadam = (2 ** n) - 1
 
-    def _legal_move(rod1: str, rod2: str) -> dict[str, Any]:
-        top1 = rods[rod1][-1] if rods[rod1] else None
-        top2 = rods[rod2][-1] if rods[rod2] else None
-        if top1 is not None and (top2 is None or top1 < top2):
-            disk = rods[rod1].pop()
-            rods[rod2].append(disk)
-            return {"disk": disk, "from": rod1, "to": rod2}
-        disk = rods[rod2].pop()
-        rods[rod1].append(disk)
-        return {"disk": disk, "from": rod2, "to": rod1}
+    for qadam in range(jami_qadam):
+        u1, u2 = juftlar[qadam % 3]
+        disk1 = ustunlar[u1][-1] if ustunlar[u1] else None
+        disk2 = ustunlar[u2][-1] if ustunlar[u2] else None
 
-    for step in range(total_moves):
-        rod_a, rod_b = pairs[step % 3]
-        moves.append(_legal_move(rod_a, rod_b))
+        if disk1 is not None and (disk2 is None or disk1 < disk2):
+            olingan = ustunlar[u1].pop()
+            ustunlar[u2].append(olingan)
+            harakatlar.append({"disk": olingan, "from": u1, "to": u2})
+        else:
+            olingan = ustunlar[u2].pop()
+            ustunlar[u1].append(olingan)
+            harakatlar.append({"disk": olingan, "from": u2, "to": u1})
 
-    return moves
+    return harakatlar
 
 
-def trace_hanoi(n: int, mode: str = "recursive") -> dict[str, Any]:
-    """Xanoy minorasi uchun har bir qadamdagi ustunlar holatini qaytaradi."""
-    if not 1 <= n <= 7:
+def trace_hanoi(n, mode="recursive"):
+    """Simulyator uchun har bir qadamdagi ustunlar holatini yig'adi."""
+    if n < 1 or n > 7:
         raise ValueError("Vizualizatsiya uchun disklar soni 1 dan 7 gacha bo'lishi kerak.")
 
     if mode == "recursive":
-        moves = hanoi_recursive(n)
+        harakatlar = hanoi_recursive(n)
     elif mode == "iterative":
-        moves = hanoi_iterative(n)
+        harakatlar = hanoi_iterative(n)
     else:
         raise ValueError("Noto'g'ri rejim: 'recursive' yoki 'iterative' tanlang.")
 
-    pegs: dict[str, list[int]] = {
+    ustunlar = {
         "A": list(range(n, 0, -1)),
         "B": [],
         "C": [],
     }
-    frames: list[dict[str, Any]] = [
-        {
-            "step": 0,
-            "move": None,
-            "line": 1,
-            "message": f"Boshlang'ich holat: {n} ta disk A ustunida.",
-            "pegs": {k: list(v) for k, v in pegs.items()},
-        }
-    ]
+    kadrlar = [{
+        "step": 0,
+        "move": None,
+        "line": 1,
+        "message": f"Boshlang'ich holat: {n} ta disk A ustunida.",
+        "pegs": {k: list(v) for k, v in ustunlar.items()},
+    }]
 
-    for idx, mv in enumerate(moves, start=1):
-        disk = pegs[mv["from"]].pop()
-        if disk != mv["disk"]:
-            raise RuntimeError("Disk tartibida xatolik yuz berdi.")
-        if pegs[mv["to"]] and pegs[mv["to"]][-1] < disk:
+    for indeks, mv in enumerate(harakatlar, start=1):
+        disk = ustunlar[mv["from"]].pop()
+        if ustunlar[mv["to"]] and ustunlar[mv["to"]][-1] < disk:
             raise RuntimeError("Katta diskni kichik disk ustiga qo'yib bo'lmaydi.")
-        pegs[mv["to"]].append(disk)
+        ustunlar[mv["to"]].append(disk)
+
         if mode == "recursive":
-            active_line = 3 if mv["disk"] == 1 else 6
+            qator = 3 if mv["disk"] == 1 else 6
         else:
-            active_line = 5
-        frames.append(
-            {
-                "step": idx,
-                "move": mv,
-                "line": active_line,
-                "message": f"{idx}-qadam: {mv['disk']}-disk {mv['from']} ustundan {mv['to']} ustunga ko'chirildi.",
-                "pegs": {k: list(v) for k, v in pegs.items()},
-            }
-        )
+            qator = 8
+
+        kadrlar.append({
+            "step": indeks,
+            "move": mv,
+            "line": qator,
+            "message": f"{indeks}-qadam: {mv['disk']}-disk {mv['from']} ustundan {mv['to']} ustunga ko'chirildi.",
+            "pegs": {k: list(v) for k, v in ustunlar.items()},
+        })
 
     return {
         "n": n,
         "mode": mode,
-        "total_moves": len(moves),
-        "expected_moves": (1 << n) - 1,
-        "frames": frames,
+        "total_moves": len(harakatlar),
+        "expected_moves": (2 ** n) - 1,
+        "frames": kadrlar,
     }

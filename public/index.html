@@ -765,18 +765,21 @@
       hanoi_rec: [
         "def xanoy_rek(n, A, C, B):",
         "    if n == 1:",
-        "        kochir(A, C)",
+        "        print(A, '->', C)",
         "        return",
         "    xanoy_rek(n - 1, A, B, C)",
-        "    kochir(A, C)",
+        "    print(A, '->', C)",
         "    xanoy_rek(n - 1, B, C, A)",
       ],
       hanoi_iter: [
         "def xanoy_iter(n, A, C, B):",
-        "    juftlik = [(A, C), (A, B), (B, C)]",
-        "    if n % 2 == 0: juftlik[0], juftlik[1] = juftlik[1], juftlik[0]",
+        "    if n % 2 == 0:",
+        "        juftlar = [(A, B), (A, C), (B, C)]",
+        "    else:",
+        "        juftlar = [(A, C), (A, B), (B, C)]",
         "    for qadam in range(2**n - 1):",
-        "        qonuniy_kochir(*juftlik[qadam % 3])",
+        "        u1, u2 = juftlar[qadam % 3]",
+        "        kochir(u1, u2)",
       ],
     };
 
