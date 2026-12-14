@@ -82,6 +82,20 @@ class TestAlgorithms(unittest.TestCase):
         status, _ = handle_api_request("/api/factorial", "n=99")
         self.assertEqual(status, 400)
 
+    def test_extended_limits(self) -> None:
+        status, payload = handle_api_request("/api/factorial", "n=20")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["recursive"]["result"], 2432902008176640000)
+
+        status, payload = handle_api_request("/api/fibonacci", "n=10")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["tree"]["result"], 55)
+        self.assertEqual(payload["tree"]["total_calls"], 177)
+
+        status, payload = handle_api_request("/api/hanoi", "n=10&mode=iterative")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["total_moves"], 1023)
+
     def test_benchmarks_shape(self) -> None:
         data = run_benchmarks()
         self.assertIn("factorial", data)

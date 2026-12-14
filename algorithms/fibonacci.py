@@ -43,8 +43,8 @@ def fib_recursive_with_count(n):
 
 def trace_fib_tree(n):
     """Simulyator uchun rekursiya daraxti va takrorlanishlar sonini tuzadi."""
-    if n < 0 or n > 8:
-        raise ValueError("Daraxt uchun n 0 dan 8 gacha bo'lishi kerak.")
+    if n < 0 or n > 10:
+        raise ValueError("Daraxt uchun n 0 dan 10 gacha bo'lishi kerak.")
 
     tugunlar = []
     sanoq = {}

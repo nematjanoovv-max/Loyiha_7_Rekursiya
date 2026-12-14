@@ -31,8 +31,8 @@ def _stek_nusxasi(stek):
 
 def trace_factorial_recursive(n):
     """Simulyator uchun stek (Call Stack) qadamlarini yig'adi."""
-    if n < 0 or n > 12:
-        raise ValueError("Vizualizatsiya uchun n 0 dan 12 gacha bo'lishi kerak.")
+    if n < 0 or n > 20:
+        raise ValueError("Vizualizatsiya uchun n 0 dan 20 gacha bo'lishi kerak.")
 
     qadamlar = []
     stek = []
@@ -89,6 +89,7 @@ def trace_factorial_recursive(n):
     return {
         "n": n,
         "result": natija,
+        "result_text": f"{natija:,}",
         "total_calls": n + 1 if n > 0 else 1,
         "steps": qadamlar,
     }
@@ -96,8 +97,8 @@ def trace_factorial_recursive(n):
 
 def trace_factorial_iterative(n):
     """Simulyator uchun iterativ sikl qadamlarini yig'adi."""
-    if n < 0 or n > 12:
-        raise ValueError("Vizualizatsiya uchun n 0 dan 12 gacha bo'lishi kerak.")
+    if n < 0 or n > 20:
+        raise ValueError("Vizualizatsiya uchun n 0 dan 20 gacha bo'lishi kerak.")
 
     natija = 1
     qadamlar = [{

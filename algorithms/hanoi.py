@@ -70,8 +70,8 @@ def _ustun_nusxasi(ustunlar):
 
 def trace_hanoi(n, mode="recursive"):
     """Simulyator uchun har bir qadamdagi ustunlar holatini yig'adi."""
-    if n < 1 or n > 7:
-        raise ValueError("Vizualizatsiya uchun disklar soni 1 dan 7 gacha bo'lishi kerak.")
+    if n < 1 or n > 10:
+        raise ValueError("Vizualizatsiya uchun disklar soni 1 dan 10 gacha bo'lishi kerak.")
 
     if mode == "recursive":
         harakatlar = hanoi_recursive(n)

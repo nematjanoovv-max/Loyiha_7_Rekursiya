@@ -258,6 +258,8 @@
     /* Factorial Stack & Iter */
     .stage-box {
       min-height: 255px;
+      max-height: 360px;
+      overflow-y: auto;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -650,8 +652,8 @@
         <div class="controls">
           <div class="pill-input">
             <label for="fact-n-num"><strong>n =</strong></label>
-            <input id="fact-n-num" class="num-input" type="number" min="0" max="9" value="4" />
-            <input id="fact-n" type="range" min="0" max="9" value="4" />
+            <input id="fact-n-num" class="num-input" type="number" min="0" max="20" value="4" />
+            <input id="fact-n" type="range" min="0" max="20" value="4" />
           </div>
           <button class="btn btn-primary" id="fact-play">Boshlash</button>
           <button class="btn" id="fact-prev">◀ Oldingi</button>
@@ -691,8 +693,8 @@
         <div class="controls">
           <div class="pill-input">
             <label for="fib-n-num"><strong>n =</strong></label>
-            <input id="fib-n-num" class="num-input" type="number" min="1" max="7" value="4" />
-            <input id="fib-n" type="range" min="1" max="7" value="4" />
+            <input id="fib-n-num" class="num-input" type="number" min="1" max="10" value="4" />
+            <input id="fib-n" type="range" min="1" max="10" value="4" />
           </div>
           <button class="btn btn-primary" id="fib-play">Boshlash</button>
           <button class="btn" id="fib-prev">◀ Oldingi</button>
@@ -740,8 +742,8 @@
         <div class="controls">
           <div class="pill-input">
             <label for="hanoi-n-num"><strong>Disklar:</strong></label>
-            <input id="hanoi-n-num" class="num-input" type="number" min="1" max="6" value="3" />
-            <input id="hanoi-n" type="range" min="1" max="6" value="3" />
+            <input id="hanoi-n-num" class="num-input" type="number" min="1" max="10" value="3" />
+            <input id="hanoi-n" type="range" min="1" max="10" value="3" />
           </div>
           <div class="pill-input">
             <label for="hanoi-mode">Usul:</label>
@@ -1015,7 +1017,7 @@
       fact.rec = data.recursive.steps;
       fact.itr = data.iterative.steps;
       fact.idx = 0;
-      const resStr = data.recursive.result.toLocaleString("en-US");
+      const resStr = data.recursive.result_text || data.recursive.result.toLocaleString("en-US");
       $("#fact-res").textContent = resStr;
       $("#fact-rec-cnt").textContent = `${data.recursive.total_calls} marta`;
       $("#fact-iter-cnt").textContent = `${data.iterative.iterations} qadam`;
@@ -1291,7 +1293,10 @@
     });
 
     // ============ 3. HANOI ============
-    const DISK_COLORS = ["#38bdf8", "#34d399", "#fbbf24", "#fb7185", "#a78bfa", "#f97316"];
+    const DISK_COLORS = [
+      "#38bdf8", "#34d399", "#fbbf24", "#fb7185", "#a78bfa",
+      "#f97316", "#22d3ee", "#a3e635", "#f472b6", "#818cf8"
+    ];
     const hanoi = {
       frames: [],
       idx: 0,
@@ -1348,6 +1353,8 @@
 
     function renderHanoiPegs(pegs, move, isManual) {
       const n = Number($("#hanoi-n").value);
+      const diskH = n <= 6 ? 23 : Math.max(12, Math.floor(148 / n) - 3);
+      const diskFont = n <= 7 ? "0.78rem" : "0.68rem";
       ["A", "B", "C"].forEach((name) => {
         const pegEl = $(`.peg[data-peg="${name}"]`);
         pegEl.classList.toggle("manual", isManual);
@@ -1356,12 +1363,15 @@
         pegEl.classList.toggle("moved-to", !isManual && move && move.to === name);
 
         const holder = $("#peg-" + name);
+        holder.style.gap = n <= 6 ? "4px" : "2px";
         holder.innerHTML = "";
         pegs[name].forEach((size) => {
           const d = document.createElement("div");
           const movedHere = !isManual && move && move.to === name && move.disk === size;
           d.className = "disk" + (movedHere ? " just-moved" : "");
-          d.style.width = (28 + (size / Math.max(1, n)) * 60) + "%";
+          d.style.height = diskH + "px";
+          d.style.fontSize = diskFont;
+          d.style.width = (24 + (size / Math.max(1, n)) * 66) + "%";
           d.style.background = DISK_COLORS[(size - 1) % DISK_COLORS.length];
           d.textContent = size;
           holder.appendChild(d);
