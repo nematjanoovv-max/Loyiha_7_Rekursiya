@@ -89,7 +89,7 @@ def trace_hanoi(n, mode="recursive"):
         "step": 0,
         "move": None,
         "line": 1,
-        "message": f"Boshlang'ich holat: {n} ta disk A ustunida.",
+        "message": f"Boshlanishi: {n} ta disk A ustunda.",
         "pegs": _ustun_nusxasi(ustunlar),
     }]
 
@@ -108,7 +108,7 @@ def trace_hanoi(n, mode="recursive"):
             "step": indeks,
             "move": mv,
             "line": qator,
-            "message": f"{indeks}-qadam: {mv['disk']}-disk {mv['from']} ustundan {mv['to']} ustunga ko'chirildi.",
+            "message": f"{indeks}-qadam: {mv['disk']}-disk {mv['from']} -> {mv['to']}",
             "pegs": _ustun_nusxasi(ustunlar),
         })
 

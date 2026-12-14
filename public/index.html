@@ -677,7 +677,7 @@
     <header class="topbar">
       <div>
         <h1>7-mavzu: Rekursiya Simulyatori</h1>
-        <p>Har bir algoritm qanday ishlashini silliq va qadamma-qadam ko‘ring</p>
+        <p>Oddiy va qadamma-qadam ko‘rish</p>
       </div>
       <div class="pill-input">
         <label for="sim-speed">Tezlik:</label>
@@ -700,7 +700,7 @@
     <section id="tab-factorial" class="panel active">
       <div class="card">
         <p class="intro-line">
-          <strong>Vazifa:</strong> <code>n!</code> ni hisoblashda <strong>rekursiya</strong> xotirada stek (navbat qutilari) ochadi, <strong>sikl</strong> esa bitta sonni ko‘paytirib ketadi.
+          <strong>n!</strong> — 1 dan n gacha ko‘paytma. Rekursiya quti ochib kutadi, oddiy sikl esa birdan ko‘paytiradi.
         </p>
         <div class="controls">
           <div class="pill-input">
@@ -725,21 +725,21 @@
         <div class="step-banner" id="fact-status">Yuklanmoqda...</div>
         <div class="summary-strip">
           <span>Natija: <strong id="fact-res">-</strong></span>
-          <span>Rekursiv chaqiruvlar: <strong id="fact-rec-cnt">-</strong></span>
-          <span>Iterativ qadamlar: <strong id="fact-iter-cnt">-</strong></span>
+          <span>Rekursiya: <strong id="fact-rec-cnt">-</strong></span>
+          <span>Oddiy sikl: <strong id="fact-iter-cnt">-</strong></span>
         </div>
       </div>
 
       <div class="two-col">
         <div class="card">
-          <h3 class="col-title">Rekursiya (Stek qutilari)</h3>
-          <p class="col-sub">Avval <code>1!</code> gacha pastga tushadi, keyin orqaga qaytib ko‘paytiradi.</p>
+          <h3 class="col-title">1. Rekursiya (o‘zini chaqirish)</h3>
+          <p class="col-sub">Avval 1! gacha tushadi, keyin orqaga ko‘paytiradi.</p>
           <div class="stage-box stack-dir" id="fact-stack"></div>
           <div class="py-code" id="fact-code-rec"></div>
         </div>
         <div class="card">
-          <h3 class="col-title">Iteratsiya (Oddiy sikl)</h3>
-          <p class="col-sub">Quti ochmasdan, chapdan o‘ngga ketma-ket ko‘paytirib boradi.</p>
+          <h3 class="col-title">2. Oddiy sikl (for)</h3>
+          <p class="col-sub">Quti ochmaydi, bitta sonni ko‘paytirib boradi.</p>
           <div class="stage-box" id="fact-iter"></div>
           <div class="py-code" id="fact-code-iter"></div>
         </div>
@@ -750,7 +750,7 @@
     <section id="tab-fibonacci" class="panel">
       <div class="card">
         <p class="intro-line">
-          <strong>Asosiy savol:</strong> Rekursiv Fibonachchi nima uchun sekin? Chunki u <strong>bir xil sonlarni qayta-qayta hisoblaydi</strong>.
+          <strong>Nega rekursiya sekin?</strong> Chunki u bir xil sonni qayta-qayta hisoblaydi.
         </p>
         <div class="controls">
           <div class="pill-input">
@@ -758,10 +758,10 @@
             <input id="fib-n-num" class="num-input" type="number" min="1" max="7" value="4" />
             <input id="fib-n" type="range" min="1" max="7" value="4" />
           </div>
-          <button class="btn btn-primary" id="fib-play">Qadamma-qadam ko‘rish</button>
+          <button class="btn btn-primary" id="fib-play">Boshlash</button>
           <button class="btn" id="fib-prev">◀ Oldingi</button>
           <button class="btn" id="fib-next">Keyingi ▶</button>
-          <button class="btn" id="fib-all">Hammasini ko‘rsatish</button>
+          <button class="btn" id="fib-all">Hammasi</button>
         </div>
         <div class="term-win">
           <div class="term-bar">
@@ -775,15 +775,15 @@
         <div class="step-banner" id="fib-status">Yuklanmoqda...</div>
         <div class="summary-strip">
           <span>Natija F(n): <strong id="fib-res">-</strong></span>
-          <span>Rekursiya chaqiruvi: <strong id="fib-rec-cnt" style="color:var(--red)">-</strong></span>
-          <span>Iteratsiya qadami: <strong id="fib-iter-cnt" style="color:var(--green)">-</strong></span>
+          <span>Rekursiya: <strong id="fib-rec-cnt" style="color:var(--red)">-</strong></span>
+          <span>Oddiy sikl: <strong id="fib-iter-cnt" style="color:var(--green)">-</strong></span>
         </div>
         <div class="repeat-summary" id="fib-repeats"></div>
       </div>
 
       <div class="two-col">
         <div class="card">
-          <h3 class="col-title">1-usul: Rekursiya daraxti</h3>
+          <h3 class="col-title">1. Rekursiya (daraxt)</h3>
           <div class="legend">
             <span class="legend-item"><span class="dot" style="background:var(--blue)"></span> 1-marta</span>
             <span class="legend-item"><span class="dot" style="background:var(--red)"></span> Qayta hisob</span>
@@ -796,8 +796,8 @@
         </div>
 
         <div class="card">
-          <h3 class="col-title">2-usul: Iterativ sikl (atigi 1 qator)</h3>
-          <p class="col-sub">Har bir Fibonachchi soni faqat 1 marta hisoblanadi.</p>
+          <h3 class="col-title">2. Oddiy sikl (qaytarishsiz)</h3>
+          <p class="col-sub">Har bir son faqat 1 marta hisoblanadi.</p>
           <div class="seq-row" id="fib-seq"></div>
           <div class="py-code" id="fib-code-iter"></div>
         </div>
@@ -808,7 +808,7 @@
     <section id="tab-hanoi" class="panel">
       <div class="card">
         <p class="intro-line">
-          <strong>Qoida:</strong> Barcha disklarni <strong>A</strong> ustundan <strong>C</strong> ustunga ko‘chiring. Katta diskni kichik disk ustiga qo‘yish mumkin emas.
+          <strong>Maqsad:</strong> Disklarni <strong>A</strong> dan <strong>C</strong> ga o‘tkazing. Katta diskni kichigi ustiga qo‘yib bo‘lmaydi.
         </p>
         <div class="controls">
           <div class="pill-input">
@@ -819,8 +819,8 @@
           <div class="pill-input">
             <label for="hanoi-mode">Usul:</label>
             <select id="hanoi-mode">
-              <option value="recursive">Rekursiv (avto)</option>
-              <option value="iterative">Iterativ (avto)</option>
+              <option value="recursive">Rekursiya (avto)</option>
+              <option value="iterative">Oddiy sikl (avto)</option>
               <option value="manual">O‘zim o‘ynayman</option>
             </select>
           </div>
@@ -840,15 +840,15 @@
         </div>
         <div class="step-banner" id="hanoi-status">Yuklanmoqda...</div>
         <div class="summary-strip">
-          <span>Bajarilgan qadam: <strong id="hanoi-step">0</strong></span>
-          <span>Eng kam qadam (2^n - 1): <strong id="hanoi-total">7</strong></span>
+          <span>Qadam: <strong id="hanoi-step">0</strong></span>
+          <span>Eng kam qadam: <strong id="hanoi-total">7</strong></span>
         </div>
       </div>
 
       <div class="two-col">
         <div class="card">
-          <h3 class="col-title">Ustunlar holati</h3>
-          <p class="col-sub" id="hanoi-hint">Sariq — olingan ustun, yashil — qo‘yilgan ustun.</p>
+          <h3 class="col-title">Ustunlar (A → C)</h3>
+          <p class="col-sub" id="hanoi-hint">Sariq — olingan, yashil — qo‘yilgan ustun.</p>
           <div class="hanoi-board">
             <div class="peg" data-peg="A">
               <div class="rod"></div>
@@ -872,8 +872,8 @@
         </div>
 
         <div class="card">
-          <h3 class="col-title">Bajarilgan harakatlar va Python kodi</h3>
-          <p class="col-sub">Faqat shu paytgacha bo‘lgan qadamlar va ishlayotgan kod qatori ko‘rsatiladi.</p>
+          <h3 class="col-title">Qadamlar va kod</h3>
+          <p class="col-sub">Shu paytgacha bajarilgan qadamlar.</p>
           <div class="log-box" id="hanoi-log" style="height:175px;"></div>
           <div class="py-code" id="hanoi-code"></div>
         </div>
@@ -883,30 +883,30 @@
     <!-- 4. BENCHMARK -->
     <section id="tab-benchmark" class="panel">
       <div class="card explain-card">
-        <h3 class="col-title">Qisqa xulosa: Rekursiv Fibonachchi nima uchun sekin?</h3>
+        <h3 class="col-title">Nega rekursiv Fibonachchi sekin?</h3>
         <p style="margin: 6px 0 0; font-size: 0.92rem;">
-          Chunki oddiy rekursiya oldin hisoblagan sonlarini eslab qolmaydi — bitta <code>F(2)</code> yoki <code>F(3)</code> ni minglab-millionlab marta boshidan hisoblayveradi (<code>O(2^n)</code>). Iterativ sikl esa har bir sonni faqat 1 marta hisoblaydi (<code>O(n)</code>).
+          Chunki oddiy rekursiya oldin topgan sonini eslab qolmaydi. Bitta sonni minglab marta boshidan hisoblaydi. Oddiy sikl esa har bir sonni faqat 1 marta hisoblaydi.
         </p>
       </div>
 
       <div class="card">
         <div class="controls" style="justify-content: space-between; margin-bottom: 10px;">
           <div>
-            <h3 class="col-title" style="margin:0;">Fibonachchi tezligi (Python o‘lchovi)</h3>
-            <p class="col-sub" style="margin:2px 0 0;"><code>n</code> kattalashganda rekursiya qanday portlashini ko‘ring</p>
+            <h3 class="col-title" style="margin:0;">Fibonachchi tezligi</h3>
+            <p class="col-sub" style="margin:2px 0 0;">Son kattalashganda rekursiya qanchalik sekinlashishini ko‘ring</p>
           </div>
-          <button class="btn btn-primary" id="bench-run">Qayta o‘lchash</button>
+          <button class="btn btn-primary" id="bench-run">Qayta tekshirish</button>
         </div>
-        <div id="bench-fib-wrap"><p style="color:var(--muted)">O‘lchanmoqda...</p></div>
+        <div id="bench-fib-wrap"><p style="color:var(--muted)">Hisoblanmoqda...</p></div>
       </div>
 
       <div class="two-col">
         <div class="card">
-          <h3 class="col-title">Faktorial taqqoslash</h3>
+          <h3 class="col-title">Faktorial</h3>
           <div id="bench-fact-wrap"></div>
         </div>
         <div class="card">
-          <h3 class="col-title">Xanoy minorasi taqqoslash</h3>
+          <h3 class="col-title">Xanoy minorasi</h3>
           <div id="bench-hanoi-wrap"></div>
         </div>
       </div>
@@ -1174,11 +1174,11 @@
           div.className = `frame-item ${f.status}`;
           const badge =
             f.status === "kutmoqda"
-              ? "kutmoqda..."
+              ? "kutyapti"
               : f.status === "tayanch"
-              ? "tayanch = 1"
+              ? "eng oxiri = 1"
               : `javob = ${f.result}`;
-          div.innerHTML = `<strong>factorial(${f.n})</strong><span class="tag">${badge}</span>`;
+          div.innerHTML = `<strong>${f.n}!</strong><span class="tag">${badge}</span>`;
           stackEl.appendChild(div);
         });
       }
@@ -1253,7 +1253,7 @@
       if (fib.timer) {
         clearInterval(fib.timer);
         fib.timer = null;
-        $("#fib-play").textContent = "Qadamma-qadam ko‘rish";
+        $("#fib-play").textContent = "Boshlash";
       }
     }
 
@@ -1404,12 +1404,12 @@
       renderCode("#fib-code-iter", CODE_SNIPPETS.fib_iter, fibIterLine);
 
       const fibLines = [
-        { text: `Chaqiruvlar: ${fib.visible}/${nodes.length} | Hozirgi: F(${cur.k}) = ${cur.value}`, cls: "term-out" },
-        { text: `Iterativ qator: ${fib.itr.sequence.slice(0, iterDone).join(", ")}`, cls: "term-out" },
+        { text: `Qadam: ${fib.visible}/${nodes.length} | Hozirgi: F(${cur.k}) = ${cur.value}`, cls: "term-out" },
+        { text: `Sikl natijasi: ${fib.itr.sequence.slice(0, iterDone).join(", ")}`, cls: "term-out" },
       ];
       if (fib.visible === nodes.length) {
         fibLines.push({
-          text: `Natija: F(${fib.n}) = ${fib.tree.result} (Rekursiv: ${nodes.length} marta, Iterativ: ${fib.itr.total_steps} qadam)`,
+          text: `Natija: F(${fib.n}) = ${fib.tree.result} (Rekursiya: ${nodes.length} marta, Sikl: ${fib.itr.total_steps} qadam)`,
           cls: "term-ok",
         });
       }
@@ -1689,7 +1689,7 @@
         benchLoaded = true;
         const maxCalls = Math.max(...data.fibonacci.map((r) => r.recursive_calls), 1);
 
-        let fibHtml = `<table><thead><tr><th>n</th><th>Rekursiv chaqiruv</th><th>Rekursiv vaqt</th><th>Iterativ vaqt</th></tr></thead><tbody>`;
+        let fibHtml = `<table><thead><tr><th>n</th><th>Necha marta hisoblandi</th><th>Rekursiya</th><th>Sikl</th></tr></thead><tbody>`;
         data.fibonacci.forEach((r) => {
           const pct = Math.max(2, Math.round((r.recursive_calls / maxCalls) * 100));
           fibHtml += `<tr>
@@ -1706,12 +1706,12 @@
         $("#bench-fib-wrap").innerHTML = fibHtml;
 
         $("#bench-fact-wrap").innerHTML =
-          `<table><thead><tr><th>n</th><th>Rekursiv</th><th>Iterativ</th></tr></thead><tbody>` +
+          `<table><thead><tr><th>n</th><th>Rekursiya</th><th>Sikl</th></tr></thead><tbody>` +
           data.factorial.map((r) => `<tr><td>${r.n}</td><td>${r.recursive_ms} ms</td><td>${r.iterative_ms} ms</td></tr>`).join("") +
           `</tbody></table>`;
 
         $("#bench-hanoi-wrap").innerHTML =
-          `<table><thead><tr><th>Disk</th><th>Qadamlar</th><th>Rekursiv</th><th>Iterativ</th></tr></thead><tbody>` +
+          `<table><thead><tr><th>Disk</th><th>Qadam</th><th>Rekursiya</th><th>Sikl</th></tr></thead><tbody>` +
           data.hanoi.map((r) => `<tr><td>${r.n}</td><td>${r.moves.toLocaleString("en-US")}</td><td>${r.recursive_ms} ms</td><td>${r.iterative_ms} ms</td></tr>`).join("") +
           `</tbody></table>`;
       } catch (err) {

@@ -43,7 +43,7 @@ def trace_factorial_recursive(n):
             "action": "call",
             "k": k,
             "line": 1 if k == n else 4,
-            "message": f"factorial({k}) chaqirildi va stekka qo'shildi.",
+            "message": f"{k}! ni hisoblash uchun quti ochildi.",
             "stack": _stek_nusxasi(stek),
         })
 
@@ -55,7 +55,7 @@ def trace_factorial_recursive(n):
                 "k": k,
                 "value": 1,
                 "line": 3,
-                "message": f"Tayanch holat: {k}! = 1. Endi orqaga qaytamiz.",
+                "message": f"Eng oxiri: {k}! = 1. Endi orqaga ko'paytiramiz.",
                 "stack": _stek_nusxasi(stek),
             })
             stek.pop()
@@ -70,7 +70,7 @@ def trace_factorial_recursive(n):
             "k": k,
             "value": qiymat,
             "line": 4,
-            "message": f"factorial({k}) = {k} * {oldin} = {qiymat} qaytarildi.",
+            "message": f"{k}! = {k} * {oldin} = {qiymat} topildi.",
             "stack": _stek_nusxasi(stek),
         })
         stek.pop()
@@ -82,7 +82,7 @@ def trace_factorial_recursive(n):
         "k": n,
         "value": natija,
         "line": 4,
-        "message": f"Tayyor! {n}! = {natija}. Stek bo'shadi.",
+        "message": f"Tayyor: {n}! = {natija}.",
         "stack": [],
     })
 
@@ -105,7 +105,7 @@ def trace_factorial_iterative(n):
         "i": None,
         "result": 1,
         "line": 2,
-        "message": "Boshlang'ich qiymat: natija = 1",
+        "message": "Boshlanishi: natija = 1",
     }]
 
     for i in range(2, n + 1):
@@ -117,7 +117,7 @@ def trace_factorial_iterative(n):
             "prev": eski,
             "result": natija,
             "line": 4,
-            "message": f"i = {i}: natija = {eski} * {i} = {natija}",
+            "message": f"i={i}: {eski} * {i} = {natija}",
         })
 
     return {
