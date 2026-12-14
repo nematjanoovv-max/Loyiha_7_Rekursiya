@@ -520,6 +520,56 @@
       min-width: 14px;
       text-align: right;
     }
+
+    /* Input / Output box */
+    .num-input {
+      width: 58px;
+      background: var(--bg);
+      color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .io-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .io-grid { grid-template-columns: 1fr; }
+    }
+
+    .io-box {
+      background: #090f1d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+    }
+
+    .io-box.out {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .io-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+    }
+
+    .io-box.out .io-label { color: var(--green); }
   </style>
 </head>
 <body>
@@ -546,13 +596,24 @@
         </p>
         <div class="controls">
           <div class="pill-input">
-            <label for="fact-n"><strong>n = <span id="fact-n-val">4</span></strong></label>
-            <input id="fact-n" type="range" min="1" max="8" value="4" />
+            <label for="fact-n-num"><strong>n =</strong></label>
+            <input id="fact-n-num" class="num-input" type="number" min="0" max="9" value="4" />
+            <input id="fact-n" type="range" min="0" max="9" value="4" />
           </div>
           <button class="btn btn-primary" id="fact-play">Boshlash</button>
           <button class="btn" id="fact-prev">◀ Oldingi</button>
           <button class="btn" id="fact-next">Keyingi ▶</button>
           <button class="btn" id="fact-reset">Boshiga</button>
+        </div>
+        <div class="io-grid">
+          <div class="io-box">
+            <div class="io-label">Kirish (Input)</div>
+            <div id="fact-io-in">n = 4</div>
+          </div>
+          <div class="io-box out">
+            <div class="io-label">Chiqish (Output)</div>
+            <div id="fact-io-out">4! = 24</div>
+          </div>
         </div>
         <div class="step-banner" id="fact-status">Yuklanmoqda...</div>
         <div class="summary-strip">
@@ -586,13 +647,24 @@
         </p>
         <div class="controls">
           <div class="pill-input">
-            <label for="fib-n"><strong>n = <span id="fib-n-val">4</span></strong></label>
-            <input id="fib-n" type="range" min="2" max="6" value="4" />
+            <label for="fib-n-num"><strong>n =</strong></label>
+            <input id="fib-n-num" class="num-input" type="number" min="1" max="7" value="4" />
+            <input id="fib-n" type="range" min="1" max="7" value="4" />
           </div>
           <button class="btn btn-primary" id="fib-play">Qadamma-qadam ko‘rish</button>
           <button class="btn" id="fib-prev">◀ Oldingi</button>
           <button class="btn" id="fib-next">Keyingi ▶</button>
           <button class="btn" id="fib-all">Hammasini ko‘rsatish</button>
+        </div>
+        <div class="io-grid">
+          <div class="io-box">
+            <div class="io-label">Kirish (Input)</div>
+            <div id="fib-io-in">n = 4</div>
+          </div>
+          <div class="io-box out">
+            <div class="io-label">Chiqish (Output)</div>
+            <div id="fib-io-out">F(4) = 3</div>
+          </div>
         </div>
         <div class="step-banner" id="fib-status">Yuklanmoqda...</div>
         <div class="summary-strip">
@@ -634,8 +706,9 @@
         </p>
         <div class="controls">
           <div class="pill-input">
-            <label for="hanoi-n"><strong>Disklar: <span id="hanoi-n-val">3</span></strong></label>
-            <input id="hanoi-n" type="range" min="1" max="5" value="3" />
+            <label for="hanoi-n-num"><strong>Disklar:</strong></label>
+            <input id="hanoi-n-num" class="num-input" type="number" min="1" max="6" value="3" />
+            <input id="hanoi-n" type="range" min="1" max="6" value="3" />
           </div>
           <div class="pill-input">
             <label for="hanoi-mode">Usul:</label>
@@ -649,6 +722,16 @@
           <button class="btn" id="hanoi-prev">◀ Oldingi</button>
           <button class="btn" id="hanoi-next">Keyingi ▶</button>
           <button class="btn" id="hanoi-reset">Boshiga</button>
+        </div>
+        <div class="io-grid">
+          <div class="io-box">
+            <div class="io-label">Kirish (Input)</div>
+            <div id="hanoi-io-in">disklar = 3 (A → C)</div>
+          </div>
+          <div class="io-box out">
+            <div class="io-label">Chiqish (Output)</div>
+            <div id="hanoi-io-out">Jami 7 ta ko‘chirish</div>
+          </div>
         </div>
         <div class="step-banner" id="hanoi-status">Yuklanmoqda...</div>
         <div class="summary-strip">
@@ -802,6 +885,25 @@
       });
     }
 
+    function bindPair(numSel, rangeSel, onChange) {
+      const numEl = $(numSel);
+      const rangeEl = $(rangeSel);
+      const min = Number(rangeEl.min);
+      const max = Number(rangeEl.max);
+      rangeEl.addEventListener("input", () => {
+        numEl.value = rangeEl.value;
+        onChange();
+      });
+      numEl.addEventListener("change", () => {
+        let v = Math.round(Number(numEl.value));
+        if (Number.isNaN(v)) v = min;
+        v = Math.max(min, Math.min(max, v));
+        numEl.value = v;
+        rangeEl.value = v;
+        onChange();
+      });
+    }
+
     // Tabs
     let benchLoaded = false;
     $$(".tab-btn").forEach((btn) => {
@@ -830,14 +932,18 @@
     async function loadFact() {
       stopFact();
       const n = Number($("#fact-n").value);
-      $("#fact-n-val").textContent = n;
+      $("#fact-n-num").value = n;
       const data = await apiGet(`/api/factorial?n=${n}`);
       fact.rec = data.recursive.steps;
       fact.itr = data.iterative.steps;
       fact.idx = 0;
-      $("#fact-res").textContent = data.recursive.result.toLocaleString("en-US");
+      const resStr = data.recursive.result.toLocaleString("en-US");
+      const expr = n <= 1 ? "1" : Array.from({ length: n }, (_, i) => i + 1).join(" × ");
+      $("#fact-res").textContent = resStr;
       $("#fact-rec-cnt").textContent = `${data.recursive.total_calls} marta`;
       $("#fact-iter-cnt").textContent = `${data.iterative.iterations} qadam`;
+      $("#fact-io-in").textContent = `n = ${n}`;
+      $("#fact-io-out").textContent = `${n}! = ${resStr}  (${expr})`;
       renderFact();
     }
 
@@ -883,7 +989,7 @@
       renderCode("#fact-code-iter", CODE_SNIPPETS.fact_iter, iterLine);
     }
 
-    $("#fact-n").addEventListener("input", loadFact);
+    bindPair("#fact-n-num", "#fact-n", loadFact);
     $("#fact-prev").addEventListener("click", () => {
       stopFact();
       fact.idx = Math.max(0, fact.idx - 1);
@@ -927,7 +1033,7 @@
     async function loadFib() {
       stopFib();
       const n = Number($("#fib-n").value);
-      $("#fib-n-val").textContent = n;
+      $("#fib-n-num").value = n;
       const data = await apiGet(`/api/fibonacci?n=${n}`);
       fib.tree = data.tree;
       fib.itr = data.iterative;
@@ -936,6 +1042,8 @@
       $("#fib-res").textContent = data.tree.result;
       $("#fib-rec-cnt").textContent = `${data.tree.total_calls} marta`;
       $("#fib-iter-cnt").textContent = `${data.iterative.total_steps} qadam`;
+      $("#fib-io-in").textContent = `n = ${n}`;
+      $("#fib-io-out").textContent = `F(${n}) = ${data.tree.result}  |  Qator: ${data.iterative.sequence.join(", ")}`;
 
       const repEl = $("#fib-repeats");
       repEl.innerHTML = "";
@@ -1065,7 +1173,7 @@
       renderCode("#fib-code-iter", CODE_SNIPPETS.fib_iter, fibIterLine);
     }
 
-    $("#fib-n").addEventListener("input", loadFib);
+    bindPair("#fib-n-num", "#fib-n", loadFib);
     $("#fib-prev").addEventListener("click", () => {
       stopFib();
       fib.visible = Math.max(1, fib.visible - 1);
@@ -1102,7 +1210,7 @@
     });
 
     // ============ 3. HANOI ============
-    const DISK_COLORS = ["#38bdf8", "#34d399", "#fbbf24", "#fb7185", "#a78bfa"];
+    const DISK_COLORS = ["#38bdf8", "#34d399", "#fbbf24", "#fb7185", "#a78bfa", "#f97316"];
     const hanoi = {
       frames: [],
       idx: 0,
@@ -1125,8 +1233,9 @@
       stopHanoi();
       const n = Number($("#hanoi-n").value);
       const mode = $("#hanoi-mode").value;
-      $("#hanoi-n-val").textContent = n;
+      $("#hanoi-n-num").value = n;
       $("#hanoi-total").textContent = (1 << n) - 1;
+      $("#hanoi-io-in").textContent = `disklar = ${n}  (A → C)`;
 
       if (mode === "manual") {
         hanoi.manualPegs = { A: Array.from({ length: n }, (_, i) => n - i), B: [], C: [] };
@@ -1138,6 +1247,7 @@
         $("#hanoi-next").disabled = true;
         $("#hanoi-hint").textContent = "Avval disk oladigan ustunni, keyin qo‘yadigan ustunni bosing.";
         $("#hanoi-status").textContent = "Qo‘lda o‘ynash: A ustunidan boshlang.";
+        $("#hanoi-io-out").textContent = "0 ta harakat (o‘yin boshlandi)";
         $("#hanoi-step").textContent = "0";
         renderHanoiPegs(hanoi.manualPegs, null, true);
         renderHanoiLog([]);
@@ -1199,6 +1309,10 @@
       if (!f) return;
       $("#hanoi-step").textContent = f.step;
       $("#hanoi-status").textContent = f.message;
+      const total = hanoi.frames.length - 1;
+      $("#hanoi-io-out").textContent = f.move
+        ? `${f.step}/${total}-qadam: ${f.move.disk}-disk ${f.move.from} → ${f.move.to}  |  C: [${f.pegs.C.join(", ")}]`
+        : `Jami ${total} ta ko‘chirish  |  Boshlang‘ich A: [${f.pegs.A.join(", ")}]`;
       renderHanoiPegs(f.pegs, f.move, false);
       const doneLogs = hanoi.frames.slice(1, hanoi.idx + 1).map((x) => x.message);
       renderHanoiLog(doneLogs);
@@ -1247,6 +1361,7 @@
         hanoi.selected = null;
         hanoi.manualCount++;
         $("#hanoi-step").textContent = hanoi.manualCount;
+        $("#hanoi-io-out").textContent = `${hanoi.manualCount}-qadam: ${disk}-disk ${from} → ${peg}  |  C: [${pegs.C.join(", ")}]`;
         const msg = `${hanoi.manualCount}-qadam: ${disk}-disk ${from} → ${peg}`;
         hanoi.manualLogs.push(msg);
         renderHanoiLog(hanoi.manualLogs);
@@ -1260,7 +1375,7 @@
       });
     });
 
-    $("#hanoi-n").addEventListener("input", loadHanoi);
+    bindPair("#hanoi-n-num", "#hanoi-n", loadHanoi);
     $("#hanoi-mode").addEventListener("change", loadHanoi);
     $("#hanoi-prev").addEventListener("click", () => {
       stopHanoi();
