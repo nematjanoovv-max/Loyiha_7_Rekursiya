@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7-mavzu: Rekursiya Simulyatori (Python)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111a2e;
+      --panel-2: #17233d;
+      --border: #263554;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-strong: #0284c7;
+      --accent: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #fb7185;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162241 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      background: rgba(17, 26, 46, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .tab-btn {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(167, 139, 250, 0.18));
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.16);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    input[type="range"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    select, button {
+      font-family: inherit;
+    }
+
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #1d2d4e;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary-strong);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0369a1;
+    }
+
+    .btn-accent {
+      background: rgba(167, 139, 250, 0.2);
+      border-color: var(--accent);
+      color: #ede9fe;
+    }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 4px solid var(--primary);
+      font-size: 0.93rem;
+      color: #e0f2fe;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 840px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Call Stack visualization */
+    .stack-box {
+      min-height: 290px;
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .stack-frame {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      animation: popIn 0.2s ease;
+    }
+
+    .stack-frame.tayanch {
+      border-color: var(--warning);
+      background: rgba(251, 191, 36, 0.14);
+    }
+
+    .stack-frame.hisoblandi {
+      border-color: var(--success);
+      background: rgba(52, 211, 153, 0.14);
+    }
+
+    .stack-frame.kutmoqda {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .iter-list {
+      min-height: 290px;
+      max-height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .iter-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid transparent;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+    }
+
+    .iter-row.current {
+      border-color: var(--success);
+      background: rgba(52, 211, 153, 0.15);
+    }
+
+    .kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi {
+      flex: 1 1 140px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .kpi .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .kpi .val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Fibonacci tree */
+    .tree-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .fib-seq {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .fib-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+    }
+
+    .fib-chip.active {
+      border-color: var(--success);
+      background: rgba(52, 211, 153, 0.18);
+      color: #ffffff;
+    }
+
+    .repeat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .repeat-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Hanoi stage */
+    .hanoi-stage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 18px 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 270px;
+      align-items: end;
+    }
+
+    .peg-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 230px;
+      padding-bottom: 30px;
+      border-radius: 10px;
+      transition: background 0.15s ease, outline 0.15s ease;
+    }
+
+    .peg-col.playable {
+      cursor: pointer;
+    }
+
+    .peg-col.playable:hover {
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .peg-col.selected {
+      outline: 2px solid var(--warning);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .peg-rod {
+      position: absolute;
+      bottom: 36px;
+      width: 10px;
+      height: 175px;
+      background: #475569;
+      border-radius: 6px 6px 0 0;
+      z-index: 1;
+    }
+
+    .peg-base {
+      position: absolute;
+      bottom: 26px;
+      width: 88%;
+      height: 10px;
+      background: #64748b;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .peg-label {
+      position: absolute;
+      bottom: 2px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .peg-disks {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+
+    .disk {
+      height: 22px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0b1120;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .move-log {
+      max-height: 220px;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.83rem;
+    }
+
+    .move-log-item {
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .move-log-item.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+    }
+
+    /* Benchmark tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(23, 35, 61, 0.7);
+    }
+
+    .code-box {
+      background: #080d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .theory-box {
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>7-mavzu: Rekursiya Simulyatori</h1>
+        <p>Faktorial, Fibonachchi va Xanoy minorasi — Rekursiv vs Iterativ (Python Backend)</p>
+      </div>
+      <span class="badge">Python + Qadam-ba-qadam Vizualizator</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="factorial">1. Faktorial (Stek vs Sikl)</button>
+      <button class="tab-btn" data-tab="fibonacci">2. Fibonachchi (Daraxt)</button>
+      <button class="tab-btn" data-tab="hanoi">3. Xanoy Minorasi</button>
+      <button class="tab-btn" data-tab="benchmark">4. Solishtirish &amp; Nazariya</button>
+    </div>
+
+    <!-- TAB 1: FACTORIAL -->
+    <section id="tab-factorial" class="tab-panel active">
+      <div class="card">
+        <div class="controls">
+          <div class="control-group">
+            <label for="fact-n"><strong>n =</strong> <span id="fact-n-val">5</span></label>
+            <input id="fact-n" type="range" min="0" max="9" value="5" />
+          </div>
+          <button class="btn btn-primary" id="fact-play">Boshlash (Play)</button>
+          <button class="btn" id="fact-prev">Oldingi</button>
+          <button class="btn" id="fact-next">Keyingi qadam</button>
+          <button class="btn" id="fact-reset">Qayta</button>
+          <div class="control-group">
+            <label for="fact-speed">Tezlik:</label>
+            <select id="fact-speed">
+              <option value="1100">Sekin</option>
+              <option value="650" selected>O'rtacha</option>
+              <option value="280">Tez</option>
+            </select>
+          </div>
+        </div>
+        <div class="status-banner" id="fact-status">Yuklanmoqda...</div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="label">Natija (n!)</div><div class="val" id="fact-kpi-res">-</div></div>
+          <div class="kpi"><div class="label">Rekursiv chaqiruvlar</div><div class="val" id="fact-kpi-rec">-</div></div>
+          <div class="kpi"><div class="label">Iterativ sikl qadamlari</div><div class="val" id="fact-kpi-iter">-</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Rekursiv usul: Stek (Call Stack)</h3>
+          <p style="color: var(--muted); font-size: 0.85rem; margin-top: 0;">
+            Har bir chaqiruv xotirada stekka qo'shiladi, tayanch holat (1!) dan keyin orqaga qaytib ko'paytiradi.
+          </p>
+          <div class="stack-box" id="fact-stack"></div>
+        </div>
+
+        <div class="card">
+          <h3>Iterativ usul: Oddiy Sikl (for)</h3>
+          <p style="color: var(--muted); font-size: 0.85rem; margin-top: 0;">
+            Stek ochmasdan, faqat bitta <code>natija</code> o'zgaruvchisini ketma-ket ko'paytirib boradi.
+          </p>
+          <div class="iter-list" id="fact-iter"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FIBONACCI -->
+    <section id="tab-fibonacci" class="tab-panel">
+      <div class="card">
+        <div class="controls">
+          <div class="control-group">
+            <label for="fib-n"><strong>n =</strong> <span id="fib-n-val">5</span></label>
+            <input id="fib-n" type="range" min="1" max="7" value="5" />
+          </div>
+          <button class="btn btn-primary" id="fib-play">Daraxtni jonlantirish</button>
+          <button class="btn" id="fib-prev">Oldingi</button>
+          <button class="btn" id="fib-next">Keyingi qadam</button>
+          <button class="btn" id="fib-reset">Hammasini ko'rsatish</button>
+        </div>
+        <div class="status-banner" id="fib-status">
+          Bir xil rangdagi tugunlar — aynan bir xil qiymatning qayta-qayta hisoblanganini bildiradi!
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="label">Fib(n) natijasi</div><div class="val" id="fib-kpi-res">-</div></div>
+          <div class="kpi"><div class="label">Rekursiv chaqiruvlar soni</div><div class="val" id="fib-kpi-rec" style="color: var(--danger);">-</div></div>
+          <div class="kpi"><div class="label">Iterativ qadamlar soni</div><div class="val" id="fib-kpi-iter" style="color: var(--success);">-</div></div>
+        </div>
+        <div class="repeat-pills" id="fib-repeats"></div>
+      </div>
+
+      <div class="card">
+        <h3>Rekursiya daraxti (Takrorlanuvchi hisob-kitoblar)</h3>
+        <div class="tree-wrap">
+          <svg id="fib-svg" width="900" height="360"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Iterativ usul (Har bir son faqat 1 marta hisoblanadi)</h3>
+        <div class="fib-seq" id="fib-iter-seq"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HANOI -->
+    <section id="tab-hanoi" class="tab-panel">
+      <div class="card">
+        <div class="controls">
+          <div class="control-group">
+            <label for="hanoi-n"><strong>Disklar:</strong> <span id="hanoi-n-val">3</span></label>
+            <input id="hanoi-n" type="range" min="1" max="6" value="3" />
+          </div>
+          <div class="control-group">
+            <label for="hanoi-mode">Rejim:</label>
+            <select id="hanoi-mode">
+              <option value="recursive">Rekursiv yechim</option>
+              <option value="iterative">Iterativ yechim</option>
+              <option value="manual">Qo'lda o'ynash</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="hanoi-play">Boshlash</button>
+          <button class="btn" id="hanoi-prev">Oldingi</button>
+          <button class="btn" id="hanoi-next">Keyingi</button>
+          <button class="btn" id="hanoi-reset">Qayta</button>
+          <div class="control-group">
+            <label for="hanoi-speed">Tezlik:</label>
+            <select id="hanoi-speed">
+              <option value="950">Sekin</option>
+              <option value="500" selected>O'rtacha</option>
+              <option value="180">Tez</option>
+            </select>
+          </div>
+        </div>
+        <div class="status-banner" id="hanoi-status">Yuklanmoqda...</div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="label">Joriy qadam</div><div class="val" id="hanoi-kpi-step">0</div></div>
+          <div class="kpi"><div class="label">Minimal qadamlar (2^n - 1)</div><div class="val" id="hanoi-kpi-total">7</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Ustunlar (A → C)</h3>
+          <div class="hanoi-stage" id="hanoi-stage">
+            <div class="peg-col" data-peg="A">
+              <div class="peg-rod"></div>
+              <div class="peg-disks" id="peg-A"></div>
+              <div class="peg-base"></div>
+              <div class="peg-label">A (Boshlang'ich)</div>
+            </div>
+            <div class="peg-col" data-peg="B">
+              <div class="peg-rod"></div>
+              <div class="peg-disks" id="peg-B"></div>
+              <div class="peg-base"></div>
+              <div class="peg-label">B (Yordamchi)</div>
+            </div>
+            <div class="peg-col" data-peg="C">
+              <div class="peg-rod"></div>
+              <div class="peg-disks" id="peg-C"></div>
+              <div class="peg-base"></div>
+              <div class="peg-label">C (Maqsad)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Harakatlar jurnali</h3>
+          <div class="move-log" id="hanoi-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BENCHMARK & THEORY -->
+    <section id="tab-benchmark" class="tab-panel">
+      <div class="card">
+        <div class="controls" style="justify-content: space-between;">
+          <div>
+            <h2 style="margin-bottom: 4px;">Real Python Tezlik Tahlili (Benchmark)</h2>
+            <p style="margin: 0; color: var(--muted); font-size: 0.88rem;">
+              Tugmani bossangiz Python server barcha algoritmlarni real vaqtda o'lchab natijani chiqaradi.
+            </p>
+          </div>
+          <button class="btn btn-primary" id="bench-run">Python Benchmarkni ishga tushirish</button>
+        </div>
+        <div class="status-banner" id="bench-status">Natijalarni olish uchun tugmani bosing.</div>
+      </div>
+
+      <div class="card theory-box">
+        <h3>Rekursiv Fibonachchi nima uchun sekin ishlaydi?</h3>
+        <p style="margin: 6px 0;">
+          Oddiy rekursiv <code>fib(n) = fib(n-1) + fib(n-2)</code> funksiyasi oldin hisoblab bo'lgan sonlarni eslab qolmaydi va ularni <strong>qayta-qayta boshidan hisoblayveradi</strong>.
+        </p>
+        <ul style="margin: 6px 0 0; padding-left: 20px;">
+          <li>Masalan, <code>fib(5)</code> ni topishda <code>fib(2)</code> <strong>3 marta</strong>, <code>fib(3)</code> <strong>2 marta</strong> qayta hisoblanadi.</li>
+          <li><code>n = 33</code> bo'lganda rekursiv usul <strong>11 milliondan ortiq</strong> chaqiruv qiladi (<code>O(2^n)</code>), iterativ sikl esa atigi <strong>32 qadamda</strong> (<code>O(n)</code>) tugaydi.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Fibonachchi: Rekursiv vs Iterativ</h3>
+          <svg id="bench-fib-svg" width="100%" height="200" viewBox="0 0 500 200"></svg>
+          <div id="bench-fib-table"></div>
+        </div>
+        <div class="card">
+          <h3>Faktorial va Xanoy minorasi</h3>
+          <div id="bench-fact-table"></div>
+          <div id="bench-hanoi-table" style="margin-top: 14px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Umumiy murakkablik jadvali (Himoya uchun qisqa xulosa)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Masala</th>
+              <th>Rekursiv vaqt / xotira</th>
+              <th>Iterativ vaqt / xotira</th>
+              <th>Xulosa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Faktorial</strong></td>
+              <td><code>O(n)</code> vaqt / <code>O(n)</code> stek</td>
+              <td><code>O(n)</code> vaqt / <code>O(1)</code> xotira</td>
+              <td>Iterativ kam xotira sarflaydi va tezroq.</td>
+            </tr>
+            <tr>
+              <td><strong>Fibonachchi</strong></td>
+              <td><code>O(2^n)</code> vaqt / <code>O(n)</code> stek</td>
+              <td><code>O(n)</code> vaqt / <code>O(1)</code> xotira</td>
+              <td>Rekursiv takrorlanishlar sabab juda sekin.</td>
+            </tr>
+            <tr>
+              <td><strong>Xanoy minorasi</strong></td>
+              <td><code>O(2^n)</code> vaqt / <code>O(n)</code> stek</td>
+              <td><code>O(2^n)</code> vaqt / <code>O(n)</code> stek</td>
+              <td>Kamida <code>2^n - 1</code> qadam shart; rekursiv kodi qisqa va tushunarli.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    async function apiGet(url) {
+      const resp = await fetch(url);
+      if (!resp.ok) {
+        const text = await resp.text();
+        throw new Error(text || "Server xatoligi");
+      }
+      return resp.json();
+    }
+
+    // Tab switching
+    $$(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$(".tab-btn").forEach((b) => b.classList.remove("active"));
+        $$(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        $("#tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // ================= 1. FACTORIAL =================
+    const factState = { recSteps: [], iterSteps: [], idx: 0, timer: null };
+
+    async function loadFactorial() {
+      stopFactTimer();
+      const n = Number($("#fact-n").value);
+      $("#fact-n-val").textContent = n;
+      const data = await apiGet(`/api/factorial?n=${n}`);
+      factState.recSteps = data.recursive.steps;
+      factState.iterSteps = data.iterative.steps;
+      factState.idx = 0;
+
+      $("#fact-kpi-res").textContent = data.recursive.result.toLocaleString("en-US");
+      $("#fact-kpi-rec").textContent = data.recursive.total_calls;
+      $("#fact-kpi-iter").textContent = data.iterative.iterations;
+      renderFactorial();
+    }
+
+    function stopFactTimer() {
+      if (factState.timer) {
+        clearInterval(factState.timer);
+        factState.timer = null;
+        $("#fact-play").textContent = "Boshlash (Play)";
+      }
+    }
+
+    function renderFactorial() {
+      const step = factState.recSteps[factState.idx];
+      if (!step) return;
+      $("#fact-status").textContent = `[${factState.idx + 1}/${factState.recSteps.length}] ${step.message}`;
+
+      const stackBox = $("#fact-stack");
+      stackBox.innerHTML = "";
+      if (step.stack.length === 0) {
+        stackBox.innerHTML = `<div style="color:var(--muted); text-align:center; margin:auto;">Stek bo'sh</div>`;
+      } else {
+        step.stack.forEach((f) => {
+          const el = document.createElement("div");
+          el.className = `stack-frame ${f.status}`;
+          const right = f.result !== null ? `= ${f.result}` : f.status;
+          el.innerHTML = `<span>factorial(${f.n})</span><span>${right}</span>`;
+          stackBox.appendChild(el);
+        });
+      }
+
+      const iterBox = $("#fact-iter");
+      iterBox.innerHTML = "";
+      const activeIterIdx = Math.min(
+        factState.iterSteps.length - 1,
+        Math.floor((factState.idx / Math.max(1, factState.recSteps.length - 1)) * (factState.iterSteps.length - 1))
+      );
+      factState.iterSteps.forEach((it, i) => {
+        const row = document.createElement("div");
+        row.className = "iter-row" + (i === activeIterIdx ? " current" : "");
+        row.innerHTML = `<span>${it.message}</span><span>natija = ${it.result}</span>`;
+        iterBox.appendChild(row);
+      });
+    }
+
+    $("#fact-n").addEventListener("input", loadFactorial);
+    $("#fact-prev").addEventListener("click", () => {
+      stopFactTimer();
+      factState.idx = Math.max(0, factState.idx - 1);
+      renderFactorial();
+    });
+    $("#fact-next").addEventListener("click", () => {
+      stopFactTimer();
+      factState.idx = Math.min(factState.recSteps.length - 1, factState.idx + 1);
+      renderFactorial();
+    });
+    $("#fact-reset").addEventListener("click", () => {
+      stopFactTimer();
+      factState.idx = 0;
+      renderFactorial();
+    });
+    $("#fact-play").addEventListener("click", () => {
+      if (factState.timer) {
+        stopFactTimer();
+        return;
+      }
+      if (factState.idx >= factState.recSteps.length - 1) factState.idx = 0;
+      $("#fact-play").textContent = "To'xtatish (Pause)";
+      const delay = Number($("#fact-speed").value);
+      factState.timer = setInterval(() => {
+        if (factState.idx < factState.recSteps.length - 1) {
+          factState.idx++;
+          renderFactorial();
+        } else {
+          stopFactTimer();
+        }
+      }, delay);
+    });
+
+    // ================= 2. FIBONACCI =================
+    const fibState = { tree: null, iter: null, visibleCount: 0, timer: null };
+
+    const FIB_COLORS = {
+      0: "#64748b",
+      1: "#10b981",
+      2: "#f59e0b",
+      3: "#ec4899",
+      4: "#8b5cf6",
+      5: "#38bdf8",
+      6: "#06b6d4",
+      7: "#ef4444",
+    };
+
+    function stopFibTimer() {
+      if (fibState.timer) {
+        clearInterval(fibState.timer);
+        fibState.timer = null;
+        $("#fib-play").textContent = "Daraxtni jonlantirish";
+      }
+    }
+
+    async function loadFibonacci() {
+      stopFibTimer();
+      const n = Number($("#fib-n").value);
+      $("#fib-n-val").textContent = n;
+      const data = await apiGet(`/api/fibonacci?n=${n}`);
+      fibState.tree = data.tree;
+      fibState.iter = data.iterative;
+      fibState.visibleCount = data.tree.nodes.length;
+
+      $("#fib-kpi-res").textContent = data.tree.result;
+      $("#fib-kpi-rec").textContent = `${data.tree.total_calls} marta`;
+      $("#fib-kpi-iter").textContent = `${data.iterative.total_steps} qadam`;
+
+      const pills = $("#fib-repeats");
+      pills.innerHTML = "";
+      data.tree.repeated_summary.forEach((item) => {
+        const p = document.createElement("span");
+        p.className = "repeat-pill";
+        const col = FIB_COLORS[item.k] || "#38bdf8";
+        p.style.background = col + "25";
+        p.style.borderColor = col;
+        p.style.color = "#f8fafc";
+        p.textContent = `F(${item.k}) — ${item.count} marta hisoblandi`;
+        pills.appendChild(p);
+      });
+
+      renderFib();
+    }
+
+    function layoutTree(nodes) {
+      let leafX = 0;
+      const pos = {};
+      function assign(id) {
+        const node = nodes[id];
+        if (!node.children || node.children.length === 0) {
+          pos[id] = { x: leafX, y: node.depth };
+          leafX += 1;
+        } else {
+          node.children.forEach(assign);
+          const first = pos[node.children[0]].x;
+          const last = pos[node.children[node.children.length - 1]].x;
+          pos[id] = { x: (first + last) / 2, y: node.depth };
+        }
+      }
+      assign(0);
+      return { pos, leafCount: Math.max(1, leafX) };
+    }
+
+    function renderFib() {
+      const tree = fibState.tree;
+      if (!tree) return;
+      const nodes = tree.nodes;
+      const maxDepth = Math.max(...nodes.map((n) => n.depth));
+      const { pos, leafCount } = layoutTree(nodes);
+
+      const gapX = Math.max(48, Math.min(82, 860 / leafCount));
+      const padX = 36;
+      const padY = 34;
+      const gapY = 58;
+      const width = Math.max(540, leafCount * gapX + padX * 2);
+      const height = Math.max(200, (maxDepth + 1) * gapY + padY);
+
+      const svg = $("#fib-svg");
+      svg.setAttribute("width", width);
+      svg.setAttribute("height", height);
+      svg.innerHTML = "";
+
+      const ns = "http://www.w3.org/2000/svg";
+      const visible = fibState.visibleCount;
+
+      // Edges
+      nodes.forEach((node) => {
+        if (node.id >= visible || node.parent_id === null) return;
+        const p = pos[node.parent_id];
+        const c = pos[node.id];
+        const line = document.createElementNS(ns, "line");
+        line.setAttribute("x1", padX + p.x * gapX);
+        line.setAttribute("y1", padY + p.y * gapY);
+        line.setAttribute("x2", padX + c.x * gapX);
+        line.setAttribute("y2", padY + c.y * gapY);
+        line.setAttribute("stroke", "#334155");
+        line.setAttribute("stroke-width", "2");
+        svg.appendChild(line);
+      });
+
+      // Nodes
+      nodes.forEach((node) => {
+        if (node.id >= visible) return;
+        const p = pos[node.id];
+        const cx = padX + p.x * gapX;
+        const cy = padY + p.y * gapY;
+        const color = FIB_COLORS[node.k] || "#38bdf8";
+
+        const g = document.createElementNS(ns, "g");
+        const circle = document.createElementNS(ns, "circle");
+        circle.setAttribute("cx", cx);
+        circle.setAttribute("cy", cy);
+        circle.setAttribute("r", node.id === visible - 1 ? 21 : 18);
+        circle.setAttribute("fill", color + "33");
+        circle.setAttribute("stroke", node.id === visible - 1 ? "#ffffff" : color);
+        circle.setAttribute("stroke-width", node.id === visible - 1 ? "3" : "2");
+
+        const txt = document.createElementNS(ns, "text");
+        txt.setAttribute("x", cx);
+        txt.setAttribute("y", cy + 4);
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("fill", "#f8fafc");
+        txt.setAttribute("font-size", "11");
+        txt.setAttribute("font-weight", "700");
+        txt.textContent = `F(${node.k})`;
+
+        g.appendChild(circle);
+        g.appendChild(txt);
+        svg.appendChild(g);
+      });
+
+      const currentNode = nodes[Math.max(0, visible - 1)];
+      $("#fib-status").textContent =
+        `Chaqiruv ${visible}/${nodes.length}: F(${currentNode.k}) = ${currentNode.value}` +
+        (currentNode.repeat_total > 1
+          ? ` (Bu qiymat jami ${currentNode.repeat_total} marta qayta hisoblanmoqda!)`
+          : "");
+
+      const seqBox = $("#fib-iter-seq");
+      seqBox.innerHTML = "";
+      fibState.iter.sequence.forEach((val, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "fib-chip active";
+        chip.textContent = `F(${idx}) = ${val}`;
+        seqBox.appendChild(chip);
+      });
+    }
+
+    $("#fib-n").addEventListener("input", loadFibonacci);
+    $("#fib-prev").addEventListener("click", () => {
+      stopFibTimer();
+      fibState.visibleCount = Math.max(1, fibState.visibleCount - 1);
+      renderFib();
+    });
+    $("#fib-next").addEventListener("click", () => {
+      stopFibTimer();
+      if (fibState.tree) {
+        fibState.visibleCount = Math.min(fibState.tree.nodes.length, fibState.visibleCount + 1);
+        renderFib();
+      }
+    });
+    $("#fib-reset").addEventListener("click", () => {
+      stopFibTimer();
+      if (fibState.tree) {
+        fibState.visibleCount = fibState.tree.nodes.length;
+        renderFib();
+      }
+    });
+    $("#fib-play").addEventListener("click", () => {
+      if (!fibState.tree) return;
+      if (fibState.timer) {
+        stopFibTimer();
+        return;
+      }
+      if (fibState.visibleCount >= fibState.tree.nodes.length) fibState.visibleCount = 1;
+      $("#fib-play").textContent = "To'xtatish";
+      renderFib();
+      fibState.timer = setInterval(() => {
+        if (fibState.visibleCount < fibState.tree.nodes.length) {
+          fibState.visibleCount++;
+          renderFib();
+        } else {
+          stopFibTimer();
+        }
+      }, 320);
+    });
+
+    // ================= 3. HANOI =================
+    const DISK_COLORS = ["#38bdf8", "#34d399", "#fbbf24", "#fb7185", "#a78bfa", "#f97316", "#22d3ee"];
+    const hanoiState = {
+      frames: [],
+      idx: 0,
+      timer: null,
+      manualPegs: { A: [], B: [], C: [] },
+      selectedPeg: null,
+      manualMoves: 0,
+    };
+
+    function stopHanoiTimer() {
+      if (hanoiState.timer) {
+        clearInterval(hanoiState.timer);
+        hanoiState.timer = null;
+        $("#hanoi-play").textContent = "Boshlash";
+      }
+    }
+
+    async function loadHanoi() {
+      stopHanoiTimer();
+      const n = Number($("#hanoi-n").value);
+      const mode = $("#hanoi-mode").value;
+      $("#hanoi-n-val").textContent = n;
+      $("#hanoi-kpi-total").textContent = (1 << n) - 1;
+
+      if (mode === "manual") {
+        hanoiState.manualPegs = {
+          A: Array.from({ length: n }, (_, i) => n - i),
+          B: [],
+          C: [],
+        };
+        hanoiState.selectedPeg = null;
+        hanoiState.manualMoves = 0;
+        $("#hanoi-play").disabled = true;
+        $("#hanoi-prev").disabled = true;
+        $("#hanoi-next").disabled = true;
+        $("#hanoi-status").textContent = "Qo'lda o'ynash: diskni ko'tarish uchun ustunga bosing.";
+        $("#hanoi-log").innerHTML = "";
+        renderHanoiPegs(hanoiState.manualPegs, true);
+        $("#hanoi-kpi-step").textContent = 0;
+        return;
+      }
+
+      $("#hanoi-play").disabled = false;
+      $("#hanoi-prev").disabled = false;
+      $("#hanoi-next").disabled = false;
+
+      const data = await apiGet(`/api/hanoi?n=${n}&mode=${mode}`);
+      hanoiState.frames = data.frames;
+      hanoiState.idx = 0;
+      renderHanoiAuto();
+    }
+
+    function renderHanoiPegs(pegs, isManual) {
+      const n = Number($("#hanoi-n").value);
+      ["A", "B", "C"].forEach((pegName) => {
+        const col = $(`.peg-col[data-peg="${pegName}"]`);
+        col.classList.toggle("playable", isManual);
+        col.classList.toggle("selected", isManual && hanoiState.selectedPeg === pegName);
+
+        const holder = $("#peg-" + pegName);
+        holder.innerHTML = "";
+        pegs[pegName].forEach((diskSize) => {
+          const d = document.createElement("div");
+          d.className = "disk";
+          const pct = 28 + (diskSize / Math.max(1, n)) * 62;
+          d.style.width = pct + "%";
+          d.style.background = DISK_COLORS[(diskSize - 1) % DISK_COLORS.length];
+          d.textContent = diskSize;
+          holder.appendChild(d);
+        });
+      });
+    }
+
+    function renderHanoiAuto() {
+      const frame = hanoiState.frames[hanoiState.idx];
+      if (!frame) return;
+      $("#hanoi-kpi-step").textContent = frame.step;
+      $("#hanoi-status").textContent = frame.message;
+      renderHanoiPegs(frame.pegs, false);
+
+      const log = $("#hanoi-log");
+      log.innerHTML = "";
+      hanoiState.frames.slice(1).forEach((f, i) => {
+        const row = document.createElement("div");
+        row.className = "move-log-item" + (i + 1 === hanoiState.idx ? " active" : "");
+        row.textContent = f.message;
+        log.appendChild(row);
+      });
+      const activeEl = log.querySelector(".active");
+      if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+    }
+
+    $$(".peg-col").forEach((col) => {
+      col.addEventListener("click", () => {
+        if ($("#hanoi-mode").value !== "manual") return;
+        const peg = col.dataset.peg;
+        const pegs = hanoiState.manualPegs;
+
+        if (!hanoiState.selectedPeg) {
+          if (pegs[peg].length === 0) {
+            $("#hanoi-status").textContent = `${peg} ustuni bo'sh! Boshqa ustunni tanlang.`;
+            return;
+          }
+          hanoiState.selectedPeg = peg;
+          $("#hanoi-status").textContent = `${peg} ustundan disk tanlandi. Qayerga qo'yamiz?`;
+          renderHanoiPegs(pegs, true);
+          return;
+        }
+
+        if (hanoiState.selectedPeg === peg) {
+          hanoiState.selectedPeg = null;
+          $("#hanoi-status").textContent = "Tanlov bekor qilindi.";
+          renderHanoiPegs(pegs, true);
+          return;
+        }
+
+        const fromPeg = hanoiState.selectedPeg;
+        const disk = pegs[fromPeg][pegs[fromPeg].length - 1];
+        const destTop = pegs[peg][pegs[peg].length - 1];
+
+        if (destTop !== undefined && destTop < disk) {
+          $("#hanoi-status").textContent = `Xato! ${disk}-diskni kichikroq ${destTop}-disk ustiga qo'yib bo'lmaydi.`;
+          hanoiState.selectedPeg = null;
+          renderHanoiPegs(pegs, true);
+          return;
+        }
+
+        pegs[fromPeg].pop();
+        pegs[peg].push(disk);
+        hanoiState.selectedPeg = null;
+        hanoiState.manualMoves++;
+        $("#hanoi-kpi-step").textContent = hanoiState.manualMoves;
+
+        const msg = `${hanoiState.manualMoves}-qadam: ${disk}-disk ${fromPeg} → ${peg}`;
+        const item = document.createElement("div");
+        item.className = "move-log-item";
+        item.textContent = msg;
+        $("#hanoi-log").appendChild(item);
+
+        const n = Number($("#hanoi-n").value);
+        if (pegs.C.length === n) {
+          $("#hanoi-status").textContent = `Tabriklaymiz! ${hanoiState.manualMoves} qadamda yechdingiz (minimal: ${(1 << n) - 1}).`;
+        } else {
+          $("#hanoi-status").textContent = msg;
+        }
+        renderHanoiPegs(pegs, true);
+      });
+    });
+
+    $("#hanoi-n").addEventListener("input", loadHanoi);
+    $("#hanoi-mode").addEventListener("change", loadHanoi);
+    $("#hanoi-prev").addEventListener("click", () => {
+      stopHanoiTimer();
+      hanoiState.idx = Math.max(0, hanoiState.idx - 1);
+      renderHanoiAuto();
+    });
+    $("#hanoi-next").addEventListener("click", () => {
+      stopHanoiTimer();
+      hanoiState.idx = Math.min(hanoiState.frames.length - 1, hanoiState.idx + 1);
+      renderHanoiAuto();
+    });
+    $("#hanoi-reset").addEventListener("click", loadHanoi);
+    $("#hanoi-play").addEventListener("click", () => {
+      if (hanoiState.timer) {
+        stopHanoiTimer();
+        return;
+      }
+      if (hanoiState.idx >= hanoiState.frames.length - 1) hanoiState.idx = 0;
+      $("#hanoi-play").textContent = "To'xtatish";
+      const delay = Number($("#hanoi-speed").value);
+      hanoiState.timer = setInterval(() => {
+        if (hanoiState.idx < hanoiState.frames.length - 1) {
+          hanoiState.idx++;
+          renderHanoiAuto();
+        } else {
+          stopHanoiTimer();
+        }
+      }, delay);
+    });
+
+    // ================= 4. BENCHMARK =================
+    function renderTable(headers, rows) {
+      let html = "<table><thead><tr>" + headers.map((h) => `<th>${h}</th>`).join("") + "</tr></thead><tbody>";
+      rows.forEach((r) => {
+        html += "<tr>" + r.map((c) => `<td>${c}</td>`).join("") + "</tr>";
+      });
+      html += "</tbody></table>";
+      return html;
+    }
+
+    function drawFibBenchChart(rows) {
+      const svg = $("#bench-fib-svg");
+      svg.innerHTML = "";
+      const ns = "http://www.w3.org/2000/svg";
+      const maxCalls = Math.max(...rows.map((r) => r.recursive_calls), 1);
+      const padL = 44, padB = 26, w = 500 - padL - 16, h = 200 - padB - 18;
+      const barW = Math.floor(w / rows.length) - 10;
+
+      rows.forEach((r, i) => {
+        const x = padL + i * (w / rows.length) + 4;
+        const barH = Math.max(3, (r.recursive_calls / maxCalls) * h);
+        const y = 18 + h - barH;
+
+        const rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("x", x);
+        rect.setAttribute("y", y);
+        rect.setAttribute("width", barW);
+        rect.setAttribute("height", barH);
+        rect.setAttribute("rx", "4");
+        rect.setAttribute("fill", "#fb7185");
+        svg.appendChild(rect);
+
+        const lbl = document.createElementNS(ns, "text");
+        lbl.setAttribute("x", x + barW / 2);
+        lbl.setAttribute("y", 192);
+        lbl.setAttribute("text-anchor", "middle");
+        lbl.setAttribute("fill", "#94a3b8");
+        lbl.setAttribute("font-size", "11");
+        lbl.textContent = "n=" + r.n;
+        svg.appendChild(lbl);
+
+        const valLbl = document.createElementNS(ns, "text");
+        valLbl.setAttribute("x", x + barW / 2);
+        valLbl.setAttribute("y", Math.max(14, y - 4));
+        valLbl.setAttribute("text-anchor", "middle");
+        valLbl.setAttribute("fill", "#f8fafc");
+        valLbl.setAttribute("font-size", "9");
+        valLbl.textContent = r.recursive_calls > 999 ? Math.round(r.recursive_calls / 1000) + "k" : r.recursive_calls;
+        svg.appendChild(valLbl);
+      });
+    }
+
+    $("#bench-run").addEventListener("click", async () => {
+      const btn = $("#bench-run");
+      btn.disabled = true;
+      $("#bench-status").textContent = "Python algoritmlari o'lchanmoqda (1-2 soniya)...";
+      try {
+        const data = await apiGet("/api/benchmark");
+        drawFibBenchChart(data.fibonacci);
+
+        $("#bench-fib-table").innerHTML = renderTable(
+          ["n", "Rekursiv chaqiruv", "Rekursiv (ms)", "Iterativ qadam", "Iterativ (ms)"],
+          data.fibonacci.map((r) => [
+            r.n,
+            r.recursive_calls.toLocaleString("en-US"),
+            r.recursive_ms,
+            r.iterative_steps,
+            r.iterative_ms,
+          ])
+        );
+
+        $("#bench-fact-table").innerHTML =
+          "<strong>Faktorial (ms)</strong>" +
+          renderTable(
+            ["n", "Rekursiv (ms)", "Iterativ (ms)"],
+            data.factorial.map((r) => [r.n, r.recursive_ms, r.iterative_ms])
+          );
+
+        $("#bench-hanoi-table").innerHTML =
+          "<strong>Xanoy minorasi</strong>" +
+          renderTable(
+            ["Disklar (n)", "Qadamlar (2^n-1)", "Rekursiv (ms)", "Iterativ (ms)"],
+            data.hanoi.map((r) => [r.n, r.moves.toLocaleString("en-US"), r.recursive_ms, r.iterative_ms])
+          );
+
+        $("#bench-status").textContent = "Tayyor! Yuqoridagi barcha qiymatlar Python serverida real o'lchandi.";
+      } catch (err) {
+        $("#bench-status").textContent = "Xatolik: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Initial load
+    loadFactorial();
+    loadFibonacci();
+    loadHanoi();
+  </script>
+</body>
+</html>
