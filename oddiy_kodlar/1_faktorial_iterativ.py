@@ -1,4 +1,4 @@
-# Faktorial - oddiy sikl (def siz)
+# Faktorial (oddiy sikl)
 n = int(input("n = "))
 natija = 1
 for i in range(2, n + 1):

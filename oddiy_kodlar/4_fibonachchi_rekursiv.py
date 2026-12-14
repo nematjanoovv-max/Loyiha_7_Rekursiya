@@ -1,4 +1,4 @@
-# Fibonachchi - rekursiya (o'zini chaqirish uchun def shart)
+# Fibonachchi (rekursiya)
 def fib(n):
     if n <= 1:
         return n

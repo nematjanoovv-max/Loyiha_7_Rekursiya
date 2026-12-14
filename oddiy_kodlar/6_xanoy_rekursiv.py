@@ -1,4 +1,4 @@
-# Xanoy minorasi - rekursiya (o'zini chaqirish uchun def shart)
+# Xanoy minorasi (rekursiya)
 def xanoy(n, A, C, B):
     if n == 1:
         print(A, "->", C)

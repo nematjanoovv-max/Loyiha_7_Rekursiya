@@ -1,4 +1,4 @@
-# Faktorial - rekursiya (o'zini chaqirish uchun def shart)
+# Faktorial (rekursiya)
 def faktorial(n):
     if n <= 1:
         return 1

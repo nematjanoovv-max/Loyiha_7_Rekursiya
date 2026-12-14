@@ -1,4 +1,4 @@
-# Xanoy minorasi - oddiy sikl (def siz)
+# Xanoy minorasi (oddiy sikl)
 n = int(input("Disklar soni: "))
 u = {"A": list(range(n, 0, -1)), "B": [], "C": []}
 

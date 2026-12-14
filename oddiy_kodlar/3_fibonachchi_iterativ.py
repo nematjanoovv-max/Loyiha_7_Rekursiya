@@ -1,4 +1,4 @@
-# Fibonachchi - oddiy sikl (def siz)
+# Fibonachchi (oddiy sikl)
 n = int(input("n = "))
 a = 0
 b = 1
