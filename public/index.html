@@ -835,44 +835,47 @@
     const CODE_SNIPPETS = {
       fact_rec: [
         "def faktorial_rek(n):",
-        "    if n <= 1:",
+        "    if n <= 1:             # to'xtash sharti",
         "        return 1",
         "    return n * faktorial_rek(n - 1)",
       ],
       fact_iter: [
         "def faktorial_iter(n):",
-        "    natija = 1",
+        "    natija = 1             # boshlang'ich qiymat",
         "    for i in range(2, n + 1):",
         "        natija = natija * i",
         "    return natija",
       ],
       fib_rec: [
         "def fib_rek(n):",
-        "    if n <= 1:",
+        "    if n <= 1:             # F(0)=0, F(1)=1",
         "        return n",
         "    return fib_rek(n - 1) + fib_rek(n - 2)",
       ],
       fib_iter: [
         "def fib_iter(n):",
-        "    a, b = 0, 1",
-        "    for _ in range(n):",
-        "        a, b = b, a + b",
+        "    a = 0                  # birinchi son",
+        "    b = 1                  # ikkinchi son",
+        "    for i in range(n):",
+        "        yangi = a + b      # keyingi son",
+        "        a = b",
+        "        b = yangi",
         "    return a",
       ],
       hanoi_rec: [
         "def xanoy_rek(n, A, C, B):",
-        "    if n == 1:",
+        "    if n == 1:             # 1 ta disk qolganda",
         "        print(A, '->', C)",
         "        return",
-        "    xanoy_rek(n - 1, A, B, C)",
-        "    print(A, '->', C)",
-        "    xanoy_rek(n - 1, B, C, A)",
+        "    xanoy_rek(n - 1, A, B, C)  # tepasini B ga",
+        "    print(A, '->', C)          # kattasini C ga",
+        "    xanoy_rek(n - 1, B, C, A)  # B dagini C ga",
       ],
       hanoi_iter: [
         "def xanoy_iter(n, A, C, B):",
-        "    if n % 2 == 0:",
+        "    if n % 2 == 0:         # juft disklar uchun",
         "        juftlar = [(A, B), (A, C), (B, C)]",
-        "    else:",
+        "    else:                  # toq disklar uchun",
         "        juftlar = [(A, C), (A, B), (B, C)]",
         "    for qadam in range(2**n - 1):",
         "        u1, u2 = juftlar[qadam % 3]",
@@ -1242,7 +1245,7 @@
       });
 
       const fibIterLine =
-        iterDone >= fib.itr.sequence.length ? 5 : iterDone <= 2 ? 2 : 4;
+        iterDone >= fib.itr.sequence.length ? 8 : iterDone <= 2 ? 2 : 5;
       renderCode("#fib-code-rec", CODE_SNIPPETS.fib_rec, cur.line || 4);
       renderCode("#fib-code-iter", CODE_SNIPPETS.fib_iter, fibIterLine);
 

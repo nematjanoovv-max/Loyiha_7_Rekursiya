@@ -1,17 +1,32 @@
-"""Fibonachchi sonlari: rekursiv va iterativ yechimlar (sodda ko'rinishda)."""
+"""Fibonachchi sonlari: eng oddiy va tushunarli ko'rinish."""
 
 
 def fib_recursive(n):
     """n-chi Fibonachchi sonini oddiy rekursiya bilan topadi."""
     if n < 0:
         raise ValueError("Manfiy son uchun Fibonachchi hisoblanmaydi.")
-    if n <= 1:
+    if n <= 1:                          # tayanch holat: F(0)=0, F(1)=1
         return n
     return fib_recursive(n - 1) + fib_recursive(n - 2)
 
 
+def fib_iterative(n):
+    """n-chi Fibonachchi sonini oddiy sikl bilan (takrorlamasdan) topadi."""
+    if n < 0:
+        raise ValueError("Manfiy son uchun Fibonachchi hisoblanmaydi.")
+    a = 0                               # F(0)
+    b = 1                               # F(1)
+    for i in range(n):
+        yangi = a + b                   # keyingi sonni topamiz
+        a = b
+        b = yangi
+    return a
+
+
+# --- Quyidagi funksiyalar taqqoslash va simulyator uchun ---
+
 def fib_recursive_with_count(n):
-    """n-chi Fibonachchi soni va necha marta funksiya chaqirilganini qaytaradi."""
+    """n-chi Fibonachchi soni va necha marta chaqirilganini sanaydi."""
     if n < 0:
         raise ValueError("Manfiy son uchun Fibonachchi hisoblanmaydi.")
 
@@ -24,17 +39,6 @@ def fib_recursive_with_count(n):
         return hisobla(k - 1) + hisobla(k - 2)
 
     return hisobla(n), sanoq[0]
-
-
-def fib_iterative(n):
-    """n-chi Fibonachchi sonini sikl bilan (takrorlamasdan) topadi."""
-    if n < 0:
-        raise ValueError("Manfiy son uchun Fibonachchi hisoblanmaydi.")
-    a = 0
-    b = 1
-    for _ in range(n):
-        a, b = b, a + b
-    return a
 
 
 def trace_fib_tree(n):
@@ -75,7 +79,9 @@ def trace_fib_tree(n):
         tugun["repeat_total"] = sanoq[tugun["k"]]
 
     takrorlar = []
+    counts_dict = {}
     for k in sorted(sanoq.keys(), reverse=True):
+        counts_dict[str(k)] = sanoq[k]
         if sanoq[k] > 1:
             takrorlar.append({"k": k, "count": sanoq[k]})
 
@@ -84,7 +90,7 @@ def trace_fib_tree(n):
         "result": tugunlar[bosh_id]["value"],
         "total_calls": len(tugunlar),
         "nodes": tugunlar,
-        "counts": {str(k): sanoq[k] for k in sorted(sanoq.keys(), reverse=True)},
+        "counts": counts_dict,
         "repeated_summary": takrorlar,
     }
 
@@ -112,16 +118,17 @@ def trace_fib_iterative(n):
     a = 0
     b = 1
     for i in range(2, n + 1):
-        keyingi = a + b
+        yangi = a + b
         qadamlar.append({
             "i": i,
             "a": a,
             "b": b,
-            "current": keyingi,
-            "message": f"F({i}) = {b} + {a} = {keyingi}",
+            "current": yangi,
+            "message": f"F({i}) = {b} + {a} = {yangi}",
         })
-        ketma_ketlik.append(keyingi)
-        a, b = b, keyingi
+        ketma_ketlik.append(yangi)
+        a = b
+        b = yangi
 
     return {
         "n": n,

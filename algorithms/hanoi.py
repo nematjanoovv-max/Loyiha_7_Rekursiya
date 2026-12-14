@@ -1,4 +1,4 @@
-"""Xanoy minorasi: rekursiv va iterativ yechimlar (sodda ko'rinishda)."""
+"""Xanoy minorasi: eng oddiy va tushunarli ko'rinish."""
 
 
 def hanoi_recursive(n, source="A", target="C", auxiliary="B"):
@@ -9,12 +9,12 @@ def hanoi_recursive(n, source="A", target="C", auxiliary="B"):
     harakatlar = []
 
     def kochir(disklar, dan, ga, yordamchi):
-        if disklar == 1:
+        if disklar == 1:                    # 1 ta diskni darhol ko'chiramiz
             harakatlar.append({"disk": 1, "from": dan, "to": ga})
             return
-        kochir(disklar - 1, dan, yordamchi, ga)
+        kochir(disklar - 1, dan, yordamchi, ga)   # tepasini yordamchiga olamiz
         harakatlar.append({"disk": disklar, "from": dan, "to": ga})
-        kochir(disklar - 1, yordamchi, ga, dan)
+        kochir(disklar - 1, yordamchi, ga, dan)   # yordamchidagini maqsadga olamiz
 
     kochir(n, source, target, auxiliary)
     return harakatlar
@@ -31,7 +31,7 @@ def hanoi_iterative(n, source="A", target="C", auxiliary="B"):
         target: [],
     }
 
-    # Disklar soni juft bo'lsa birinchi juftlik almashadi
+    # Juft disklar uchun B ustuni, toq disklar uchun C ustuni birinchi keladi
     if n % 2 == 0:
         juftlar = [(source, auxiliary), (source, target), (auxiliary, target)]
     else:
@@ -45,6 +45,7 @@ def hanoi_iterative(n, source="A", target="C", auxiliary="B"):
         disk1 = ustunlar[u1][-1] if ustunlar[u1] else None
         disk2 = ustunlar[u2][-1] if ustunlar[u2] else None
 
+        # Kichik diskni bo'sh yoki kattaroq disk ustiga qo'yamiz
         if disk1 is not None and (disk2 is None or disk1 < disk2):
             olingan = ustunlar[u1].pop()
             ustunlar[u2].append(olingan)
@@ -55,6 +56,16 @@ def hanoi_iterative(n, source="A", target="C", auxiliary="B"):
             harakatlar.append({"disk": olingan, "from": u2, "to": u1})
 
     return harakatlar
+
+
+# --- Quyidagi funksiya simulyatorda har bir qadamni chizish uchun ---
+
+def _ustun_nusxasi(ustunlar):
+    return {
+        "A": list(ustunlar["A"]),
+        "B": list(ustunlar["B"]),
+        "C": list(ustunlar["C"]),
+    }
 
 
 def trace_hanoi(n, mode="recursive"):
@@ -79,7 +90,7 @@ def trace_hanoi(n, mode="recursive"):
         "move": None,
         "line": 1,
         "message": f"Boshlang'ich holat: {n} ta disk A ustunida.",
-        "pegs": {k: list(v) for k, v in ustunlar.items()},
+        "pegs": _ustun_nusxasi(ustunlar),
     }]
 
     for indeks, mv in enumerate(harakatlar, start=1):
@@ -98,7 +109,7 @@ def trace_hanoi(n, mode="recursive"):
             "move": mv,
             "line": qator,
             "message": f"{indeks}-qadam: {mv['disk']}-disk {mv['from']} ustundan {mv['to']} ustunga ko'chirildi.",
-            "pegs": {k: list(v) for k, v in ustunlar.items()},
+            "pegs": _ustun_nusxasi(ustunlar),
         })
 
     return {

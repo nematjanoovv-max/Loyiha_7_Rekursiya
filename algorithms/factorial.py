@@ -1,23 +1,32 @@
-"""Faktorial: rekursiv va iterativ yechimlar (sodda ko'rinishda)."""
+"""Faktorial hisoblash: eng oddiy va tushunarli ko'rinish."""
 
 
 def factorial_recursive(n):
     """n! ni rekursiya yordamida hisoblaydi."""
     if n < 0:
         raise ValueError("Manfiy son uchun faktorial hisoblanmaydi.")
-    if n <= 1:
+    if n <= 1:                          # 1 yoki 0 bo'lsa to'xtaydi
         return 1
-    return n * factorial_recursive(n - 1)
+    return n * factorial_recursive(n - 1)  # o'zini kichik son bilan chaqiradi
 
 
 def factorial_iterative(n):
     """n! ni oddiy for sikli bilan hisoblaydi."""
     if n < 0:
         raise ValueError("Manfiy son uchun faktorial hisoblanmaydi.")
-    natija = 1
-    for i in range(2, n + 1):
+    natija = 1                          # boshlang'ich qiymat
+    for i in range(2, n + 1):           # 2 dan n gacha ko'paytiramiz
         natija = natija * i
     return natija
+
+
+# --- Quyidagi funksiyalar faqat simulyatorda qadamlarni ko'rsatish uchun ---
+
+def _stek_nusxasi(stek):
+    nusxa = []
+    for element in stek:
+        nusxa.append(dict(element))
+    return nusxa
 
 
 def trace_factorial_recursive(n):
@@ -35,7 +44,7 @@ def trace_factorial_recursive(n):
             "k": k,
             "line": 1 if k == n else 4,
             "message": f"factorial({k}) chaqirildi va stekka qo'shildi.",
-            "stack": [dict(x) for x in stek],
+            "stack": _stek_nusxasi(stek),
         })
 
         if k <= 1:
@@ -47,7 +56,7 @@ def trace_factorial_recursive(n):
                 "value": 1,
                 "line": 3,
                 "message": f"Tayanch holat: {k}! = 1. Endi orqaga qaytamiz.",
-                "stack": [dict(x) for x in stek],
+                "stack": _stek_nusxasi(stek),
             })
             stek.pop()
             return 1
@@ -62,7 +71,7 @@ def trace_factorial_recursive(n):
             "value": qiymat,
             "line": 4,
             "message": f"factorial({k}) = {k} * {oldin} = {qiymat} qaytarildi.",
-            "stack": [dict(x) for x in stek],
+            "stack": _stek_nusxasi(stek),
         })
         stek.pop()
         return qiymat
