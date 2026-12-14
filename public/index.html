@@ -834,52 +834,68 @@
 
     const CODE_SNIPPETS = {
       fact_rec: [
-        "def faktorial_rek(n):",
+        "# Rekursiya: funksiya o'zini chaqiradi (def shart)",
+        "def faktorial(n):",
         "    if n <= 1:             # to'xtash sharti",
         "        return 1",
-        "    return n * faktorial_rek(n - 1)",
+        "    return n * faktorial(n - 1)",
+        "n = int(input('n = '))",
+        "print(faktorial(n))",
       ],
       fact_iter: [
-        "def faktorial_iter(n):",
-        "    natija = 1             # boshlang'ich qiymat",
-        "    for i in range(2, n + 1):",
-        "        natija = natija * i",
-        "    return natija",
+        "# Oddiy sikl (def ishlatilmagan)",
+        "n = int(input('n = '))",
+        "natija = 1",
+        "for i in range(2, n + 1):",
+        "    natija = natija * i",
+        "print(natija)",
       ],
       fib_rec: [
-        "def fib_rek(n):",
+        "# Rekursiya: funksiya o'zini chaqiradi (def shart)",
+        "def fib(n):",
         "    if n <= 1:             # F(0)=0, F(1)=1",
         "        return n",
-        "    return fib_rek(n - 1) + fib_rek(n - 2)",
+        "    return fib(n - 1) + fib(n - 2)",
+        "n = int(input('n = '))",
+        "print(fib(n))",
       ],
       fib_iter: [
-        "def fib_iter(n):",
-        "    a = 0                  # birinchi son",
-        "    b = 1                  # ikkinchi son",
-        "    for i in range(n):",
-        "        yangi = a + b      # keyingi son",
-        "        a = b",
-        "        b = yangi",
-        "    return a",
+        "# Oddiy sikl (def ishlatilmagan)",
+        "n = int(input('n = '))",
+        "a = 0",
+        "b = 1",
+        "for i in range(n):",
+        "    yangi = a + b",
+        "    a = b",
+        "    b = yangi",
+        "print(a)",
       ],
       hanoi_rec: [
-        "def xanoy_rek(n, A, C, B):",
+        "# Rekursiya: funksiya o'zini chaqiradi (def shart)",
+        "def xanoy(n, A, C, B):",
         "    if n == 1:             # 1 ta disk qolganda",
         "        print(A, '->', C)",
         "        return",
-        "    xanoy_rek(n - 1, A, B, C)  # tepasini B ga",
-        "    print(A, '->', C)          # kattasini C ga",
-        "    xanoy_rek(n - 1, B, C, A)  # B dagini C ga",
+        "    xanoy(n - 1, A, B, C)  # tepasini B ga",
+        "    print(A, '->', C)      # kattasini C ga",
+        "    xanoy(n - 1, B, C, A)  # B dagini C ga",
+        "n = int(input('Disklar: '))",
+        "xanoy(n, 'A', 'C', 'B')",
       ],
       hanoi_iter: [
-        "def xanoy_iter(n, A, C, B):",
-        "    if n % 2 == 0:         # juft disklar uchun",
-        "        juftlar = [(A, B), (A, C), (B, C)]",
-        "    else:                  # toq disklar uchun",
-        "        juftlar = [(A, C), (A, B), (B, C)]",
-        "    for qadam in range(2**n - 1):",
-        "        u1, u2 = juftlar[qadam % 3]",
-        "        kochir(u1, u2)",
+        "# Oddiy sikl (def ishlatilmagan)",
+        "n = int(input('Disklar: '))",
+        "u = {'A': list(range(n, 0, -1)), 'B': [], 'C': []}",
+        "if n % 2 == 0:",
+        "    tartib = [('A', 'B'), ('A', 'C'), ('B', 'C')]",
+        "else:",
+        "    tartib = [('A', 'C'), ('A', 'B'), ('B', 'C')]",
+        "for q in range(2**n - 1):",
+        "    a, b = tartib[q % 3]",
+        "    if len(u[b]) == 0 or (len(u[a]) > 0 and u[a][-1] < u[b][-1]):",
+        "        u[b].append(u[a].pop()); print(a, '->', b)",
+        "    else:",
+        "        u[a].append(u[b].pop()); print(b, '->', a)",
       ],
     };
 
@@ -1048,9 +1064,11 @@
         iterEl.appendChild(div);
       });
 
-      const activeIterStep = fact.itr[shownCount - 1];
-      const iterLine = fact.idx === fact.rec.length - 1 ? 5 : (activeIterStep?.line || 2);
-      renderCode("#fact-code-rec", CODE_SNIPPETS.fact_rec, s.line || 1);
+      const recLine =
+        s.action === "done" ? 7 : s.action === "base" ? 4 : (s.line === 1 ? 2 : 5);
+      const iterLine =
+        fact.idx === fact.rec.length - 1 ? 6 : (shownCount <= 1 ? 3 : 5);
+      renderCode("#fact-code-rec", CODE_SNIPPETS.fact_rec, recLine);
       renderCode("#fact-code-iter", CODE_SNIPPETS.fact_iter, iterLine);
 
       const termLines = fact.rec.slice(0, fact.idx + 1).map((step) => ({
@@ -1244,9 +1262,10 @@
         seqEl.appendChild(box);
       });
 
+      const fibRecLine = cur.k <= 1 ? 4 : 5;
       const fibIterLine =
-        iterDone >= fib.itr.sequence.length ? 8 : iterDone <= 2 ? 2 : 5;
-      renderCode("#fib-code-rec", CODE_SNIPPETS.fib_rec, cur.line || 4);
+        iterDone >= fib.itr.sequence.length ? 9 : iterDone <= 2 ? 3 : 6;
+      renderCode("#fib-code-rec", CODE_SNIPPETS.fib_rec, fibRecLine);
       renderCode("#fib-code-iter", CODE_SNIPPETS.fib_iter, fibIterLine);
 
       const fibLines = [
@@ -1412,7 +1431,13 @@
       renderHanoiLog(doneLogs);
       const mode = $("#hanoi-mode").value;
       const snippet = mode === "iterative" ? CODE_SNIPPETS.hanoi_iter : CODE_SNIPPETS.hanoi_rec;
-      renderCode("#hanoi-code", snippet, f.line || 1);
+      let activeLine = 1;
+      if (mode === "iterative") {
+        activeLine = f.step === 0 ? 2 : 9;
+      } else {
+        activeLine = f.step === 0 ? 10 : (f.move && f.move.disk === 1 ? 4 : 7);
+      }
+      renderCode("#hanoi-code", snippet, activeLine);
 
       const termLines = hanoi.frames.slice(1, hanoi.idx + 1).map((x) => ({
         text: `  ${x.move.from} -> ${x.move.to}  (${x.move.disk}-disk)`,

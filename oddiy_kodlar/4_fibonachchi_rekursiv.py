@@ -1,0 +1,9 @@
+# Fibonachchi - rekursiya (o'zini chaqirish uchun def shart)
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+
+n = int(input("n = "))
+print("Natija:", fib(n))
