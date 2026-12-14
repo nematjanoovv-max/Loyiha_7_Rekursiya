@@ -521,55 +521,72 @@
       text-align: right;
     }
 
-    /* Input / Output box */
+    /* Terminal window */
     .num-input {
-      width: 58px;
+      width: 54px;
       background: var(--bg);
       color: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.92rem;
+      padding: 4px 6px;
+      font-size: 0.9rem;
       font-weight: 700;
       text-align: center;
     }
 
-    .io-grid {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 10px;
+    .term-win {
       margin-top: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .io-grid { grid-template-columns: 1fr; }
-    }
-
-    .io-box {
-      background: #090f1d;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2b3a55;
+      background: #070b14;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
 
-    .io-box.out {
-      border-color: rgba(52, 211, 153, 0.45);
-      background: rgba(52, 211, 153, 0.08);
-    }
-
-    .io-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .term-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      background: #141d30;
+      border-bottom: 1px solid #24324a;
       color: var(--muted);
-      margin-bottom: 3px;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-weight: 700;
+      font-size: 0.78rem;
     }
 
-    .io-box.out .io-label { color: var(--green); }
+    .term-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .term-body {
+      padding: 10px 14px;
+      max-height: 155px;
+      overflow-y: auto;
+      line-height: 1.55;
+    }
+
+    .term-cmd { color: #38bdf8; }
+    .term-prompt { color: #fbbf24; }
+    .term-out { color: #cbd5e1; }
+    .term-ok { color: #34d399; font-weight: 700; }
+
+    .term-inline-input {
+      width: 48px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #38bdf8;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 0 4px;
+    }
   </style>
 </head>
 <body>
@@ -605,15 +622,14 @@
           <button class="btn" id="fact-next">Keyingi ▶</button>
           <button class="btn" id="fact-reset">Boshiga</button>
         </div>
-        <div class="io-grid">
-          <div class="io-box">
-            <div class="io-label">Kirish (Input)</div>
-            <div id="fact-io-in">n = 4</div>
+        <div class="term-win">
+          <div class="term-bar">
+            <span class="term-dot" style="background:#fb7185"></span>
+            <span class="term-dot" style="background:#fbbf24"></span>
+            <span class="term-dot" style="background:#34d399"></span>
+            <span style="margin-left:6px;">terminal — python3 faktorial.py</span>
           </div>
-          <div class="io-box out">
-            <div class="io-label">Chiqish (Output)</div>
-            <div id="fact-io-out">4! = 24</div>
-          </div>
+          <div class="term-body" id="fact-term"></div>
         </div>
         <div class="step-banner" id="fact-status">Yuklanmoqda...</div>
         <div class="summary-strip">
@@ -656,15 +672,14 @@
           <button class="btn" id="fib-next">Keyingi ▶</button>
           <button class="btn" id="fib-all">Hammasini ko‘rsatish</button>
         </div>
-        <div class="io-grid">
-          <div class="io-box">
-            <div class="io-label">Kirish (Input)</div>
-            <div id="fib-io-in">n = 4</div>
+        <div class="term-win">
+          <div class="term-bar">
+            <span class="term-dot" style="background:#fb7185"></span>
+            <span class="term-dot" style="background:#fbbf24"></span>
+            <span class="term-dot" style="background:#34d399"></span>
+            <span style="margin-left:6px;">terminal — python3 fibonachchi.py</span>
           </div>
-          <div class="io-box out">
-            <div class="io-label">Chiqish (Output)</div>
-            <div id="fib-io-out">F(4) = 3</div>
-          </div>
+          <div class="term-body" id="fib-term"></div>
         </div>
         <div class="step-banner" id="fib-status">Yuklanmoqda...</div>
         <div class="summary-strip">
@@ -723,15 +738,14 @@
           <button class="btn" id="hanoi-next">Keyingi ▶</button>
           <button class="btn" id="hanoi-reset">Boshiga</button>
         </div>
-        <div class="io-grid">
-          <div class="io-box">
-            <div class="io-label">Kirish (Input)</div>
-            <div id="hanoi-io-in">disklar = 3 (A → C)</div>
+        <div class="term-win">
+          <div class="term-bar">
+            <span class="term-dot" style="background:#fb7185"></span>
+            <span class="term-dot" style="background:#fbbf24"></span>
+            <span class="term-dot" style="background:#34d399"></span>
+            <span style="margin-left:6px;">terminal — python3 xanoy.py</span>
           </div>
-          <div class="io-box out">
-            <div class="io-label">Chiqish (Output)</div>
-            <div id="hanoi-io-out">Jami 7 ta ko‘chirish</div>
-          </div>
+          <div class="term-body" id="hanoi-term"></div>
         </div>
         <div class="step-banner" id="hanoi-status">Yuklanmoqda...</div>
         <div class="summary-strip">
@@ -885,6 +899,55 @@
       });
     }
 
+    function renderTerminal(elId, cmd, promptText, val, min, max, lines, onSubmit) {
+      const box = $(elId);
+      if (!box) return;
+      box.innerHTML = "";
+
+      const cmdDiv = document.createElement("div");
+      cmdDiv.className = "term-cmd";
+      cmdDiv.textContent = "$ " + cmd;
+      box.appendChild(cmdDiv);
+
+      const promptDiv = document.createElement("div");
+      promptDiv.className = "term-prompt";
+      const lbl = document.createElement("span");
+      lbl.textContent = promptText + " ";
+      const inp = document.createElement("input");
+      inp.type = "number";
+      inp.min = min;
+      inp.max = max;
+      inp.value = val;
+      inp.className = "term-inline-input";
+      const hint = document.createElement("span");
+      hint.style.color = "#64748b";
+      hint.textContent = " (yozib Enter bosing)";
+
+      const apply = () => {
+        let v = Math.round(Number(inp.value));
+        if (Number.isNaN(v)) v = min;
+        v = Math.max(min, Math.min(max, v));
+        onSubmit(v);
+      };
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") apply();
+      });
+      inp.addEventListener("change", apply);
+
+      promptDiv.appendChild(lbl);
+      promptDiv.appendChild(inp);
+      promptDiv.appendChild(hint);
+      box.appendChild(promptDiv);
+
+      lines.forEach((item) => {
+        const lineDiv = document.createElement("div");
+        lineDiv.className = item.cls || "term-out";
+        lineDiv.textContent = item.text;
+        box.appendChild(lineDiv);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
     function bindPair(numSel, rangeSel, onChange) {
       const numEl = $(numSel);
       const rangeEl = $(rangeSel);
@@ -934,16 +997,15 @@
       const n = Number($("#fact-n").value);
       $("#fact-n-num").value = n;
       const data = await apiGet(`/api/factorial?n=${n}`);
+      fact.n = n;
+      fact.result = data.recursive.result;
       fact.rec = data.recursive.steps;
       fact.itr = data.iterative.steps;
       fact.idx = 0;
       const resStr = data.recursive.result.toLocaleString("en-US");
-      const expr = n <= 1 ? "1" : Array.from({ length: n }, (_, i) => i + 1).join(" × ");
       $("#fact-res").textContent = resStr;
       $("#fact-rec-cnt").textContent = `${data.recursive.total_calls} marta`;
       $("#fact-iter-cnt").textContent = `${data.iterative.iterations} qadam`;
-      $("#fact-io-in").textContent = `n = ${n}`;
-      $("#fact-io-out").textContent = `${n}! = ${resStr}  (${expr})`;
       renderFact();
     }
 
@@ -987,6 +1049,19 @@
       const iterLine = fact.idx === fact.rec.length - 1 ? 5 : (activeIterStep?.line || 2);
       renderCode("#fact-code-rec", CODE_SNIPPETS.fact_rec, s.line || 1);
       renderCode("#fact-code-iter", CODE_SNIPPETS.fact_iter, iterLine);
+
+      const termLines = fact.rec.slice(0, fact.idx + 1).map((step) => ({
+        text: "  " + step.message,
+        cls: step.action === "done" ? "term-ok" : "term-out",
+      }));
+      if (fact.idx === fact.rec.length - 1) {
+        termLines.push({ text: `Natija (Rekursiv): ${fact.n}! = ${fact.result}`, cls: "term-ok" });
+        termLines.push({ text: `Natija (Iterativ): ${fact.n}! = ${fact.result}`, cls: "term-ok" });
+      }
+      renderTerminal("#fact-term", "python3 faktorial.py", "n ni kiriting:", fact.n, 0, 9, termLines, (v) => {
+        $("#fact-n").value = v;
+        loadFact();
+      });
     }
 
     bindPair("#fact-n-num", "#fact-n", loadFact);
@@ -1035,6 +1110,7 @@
       const n = Number($("#fib-n").value);
       $("#fib-n-num").value = n;
       const data = await apiGet(`/api/fibonacci?n=${n}`);
+      fib.n = n;
       fib.tree = data.tree;
       fib.itr = data.iterative;
       fib.visible = data.tree.nodes.length;
@@ -1042,8 +1118,6 @@
       $("#fib-res").textContent = data.tree.result;
       $("#fib-rec-cnt").textContent = `${data.tree.total_calls} marta`;
       $("#fib-iter-cnt").textContent = `${data.iterative.total_steps} qadam`;
-      $("#fib-io-in").textContent = `n = ${n}`;
-      $("#fib-io-out").textContent = `F(${n}) = ${data.tree.result}  |  Qator: ${data.iterative.sequence.join(", ")}`;
 
       const repEl = $("#fib-repeats");
       repEl.innerHTML = "";
@@ -1171,6 +1245,21 @@
         iterDone >= fib.itr.sequence.length ? 5 : iterDone <= 2 ? 2 : 4;
       renderCode("#fib-code-rec", CODE_SNIPPETS.fib_rec, cur.line || 4);
       renderCode("#fib-code-iter", CODE_SNIPPETS.fib_iter, fibIterLine);
+
+      const fibLines = [
+        { text: `Chaqiruvlar: ${fib.visible}/${nodes.length} | Hozirgi: F(${cur.k}) = ${cur.value}`, cls: "term-out" },
+        { text: `Iterativ qator: ${fib.itr.sequence.slice(0, iterDone).join(", ")}`, cls: "term-out" },
+      ];
+      if (fib.visible === nodes.length) {
+        fibLines.push({
+          text: `Natija: F(${fib.n}) = ${fib.tree.result} (Rekursiv: ${nodes.length} marta, Iterativ: ${fib.itr.total_steps} qadam)`,
+          cls: "term-ok",
+        });
+      }
+      renderTerminal("#fib-term", "python3 fibonachchi.py", "n ni kiriting:", fib.n, 1, 7, fibLines, (v) => {
+        $("#fib-n").value = v;
+        loadFib();
+      });
     }
 
     bindPair("#fib-n-num", "#fib-n", loadFib);
@@ -1233,9 +1322,9 @@
       stopHanoi();
       const n = Number($("#hanoi-n").value);
       const mode = $("#hanoi-mode").value;
+      hanoi.n = n;
       $("#hanoi-n-num").value = n;
       $("#hanoi-total").textContent = (1 << n) - 1;
-      $("#hanoi-io-in").textContent = `disklar = ${n}  (A → C)`;
 
       if (mode === "manual") {
         hanoi.manualPegs = { A: Array.from({ length: n }, (_, i) => n - i), B: [], C: [] };
@@ -1247,11 +1336,16 @@
         $("#hanoi-next").disabled = true;
         $("#hanoi-hint").textContent = "Avval disk oladigan ustunni, keyin qo‘yadigan ustunni bosing.";
         $("#hanoi-status").textContent = "Qo‘lda o‘ynash: A ustunidan boshlang.";
-        $("#hanoi-io-out").textContent = "0 ta harakat (o‘yin boshlandi)";
         $("#hanoi-step").textContent = "0";
         renderHanoiPegs(hanoi.manualPegs, null, true);
         renderHanoiLog([]);
         $("#hanoi-code").innerHTML = "";
+        renderTerminal("#hanoi-term", "python3 xanoy.py", "Disklar soni:", n, 1, 6, [
+          { text: "Qo'lda o'ynash rejimi: disklarni A ustundan C ga ko'chiring.", cls: "term-out" },
+        ], (v) => {
+          $("#hanoi-n").value = v;
+          loadHanoi();
+        });
         return;
       }
 
@@ -1310,15 +1404,27 @@
       $("#hanoi-step").textContent = f.step;
       $("#hanoi-status").textContent = f.message;
       const total = hanoi.frames.length - 1;
-      $("#hanoi-io-out").textContent = f.move
-        ? `${f.step}/${total}-qadam: ${f.move.disk}-disk ${f.move.from} → ${f.move.to}  |  C: [${f.pegs.C.join(", ")}]`
-        : `Jami ${total} ta ko‘chirish  |  Boshlang‘ich A: [${f.pegs.A.join(", ")}]`;
       renderHanoiPegs(f.pegs, f.move, false);
       const doneLogs = hanoi.frames.slice(1, hanoi.idx + 1).map((x) => x.message);
       renderHanoiLog(doneLogs);
       const mode = $("#hanoi-mode").value;
       const snippet = mode === "iterative" ? CODE_SNIPPETS.hanoi_iter : CODE_SNIPPETS.hanoi_rec;
       renderCode("#hanoi-code", snippet, f.line || 1);
+
+      const termLines = hanoi.frames.slice(1, hanoi.idx + 1).map((x) => ({
+        text: `  ${x.move.from} -> ${x.move.to}  (${x.move.disk}-disk)`,
+        cls: "term-out",
+      }));
+      if (termLines.length === 0) {
+        termLines.push({ text: `  Boshlash uchun "Boshlash" yoki "Keyingi" tugmasini bosing.`, cls: "term-out" });
+      }
+      if (hanoi.idx === total) {
+        termLines.push({ text: `Tayyor! Jami ${total} ta harakat. C ustuni: [${f.pegs.C.join(", ")}]`, cls: "term-ok" });
+      }
+      renderTerminal("#hanoi-term", "python3 xanoy.py", "Disklar soni:", hanoi.n, 1, 6, termLines, (v) => {
+        $("#hanoi-n").value = v;
+        loadHanoi();
+      });
     }
 
     $$(".peg").forEach((el) => {
@@ -1361,13 +1467,20 @@
         hanoi.selected = null;
         hanoi.manualCount++;
         $("#hanoi-step").textContent = hanoi.manualCount;
-        $("#hanoi-io-out").textContent = `${hanoi.manualCount}-qadam: ${disk}-disk ${from} → ${peg}  |  C: [${pegs.C.join(", ")}]`;
         const msg = `${hanoi.manualCount}-qadam: ${disk}-disk ${from} → ${peg}`;
         hanoi.manualLogs.push(msg);
         renderHanoiLog(hanoi.manualLogs);
         renderHanoiPegs(pegs, null, true);
 
         const n = Number($("#hanoi-n").value);
+        const manualLines = hanoi.manualLogs.map((t) => ({ text: "  " + t, cls: "term-out" }));
+        if (pegs.C.length === n) {
+          manualLines.push({ text: `Barakalla! ${hanoi.manualCount} qadamda C ustuniga yig'ildi.`, cls: "term-ok" });
+        }
+        renderTerminal("#hanoi-term", "python3 xanoy.py", "Disklar soni:", n, 1, 6, manualLines, (v) => {
+          $("#hanoi-n").value = v;
+          loadHanoi();
+        });
         $("#hanoi-status").textContent =
           pegs.C.length === n
             ? `Barakalla! ${hanoi.manualCount} qadamda yechdingiz.`
