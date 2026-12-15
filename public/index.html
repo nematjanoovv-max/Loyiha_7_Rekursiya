@@ -284,13 +284,16 @@
       font-size: 0.9rem;
       border: 1px solid var(--border);
       background: var(--surface-soft);
-      transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
-      animation: softIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background 0.28s ease, border-color 0.28s ease;
+    }
+
+    .frame-item.enter {
+      animation: softIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes softIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0.35; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .frame-item.kutmoqda {
@@ -357,14 +360,15 @@
     }
 
     .svg-node {
-      animation: nodePop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-box: fill-box;
-      transform-origin: center;
+      transition: opacity 0.25s ease;
     }
 
-    @keyframes nodePop {
-      from { opacity: 0; transform: scale(0.72); }
-      to { opacity: 1; transform: scale(1); }
+    .svg-node circle {
+      transition: stroke 0.25s ease, stroke-width 0.2s ease;
+    }
+
+    .svg-edge {
+      transition: opacity 0.25s ease;
     }
 
     .seq-row {
@@ -543,7 +547,7 @@
     }
 
     @keyframes diskSettle {
-      from { opacity: 0.55; transform: translateY(-14px); }
+      from { opacity: 0.8; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -563,8 +567,11 @@
       border-radius: 8px;
       margin-bottom: 5px;
       background: var(--surface-soft);
-      transition: background 0.3s ease;
-      animation: softIn 0.3s ease;
+      transition: background 0.25s ease;
+    }
+
+    .log-item.enter {
+      animation: softIn 0.24s ease;
     }
 
     .log-item.latest {
@@ -1007,19 +1014,26 @@
     function renderCode(elId, lines, activeLine) {
       const box = $(elId);
       if (!box) return;
-      box.innerHTML = "";
-      lines.forEach((txt, i) => {
-        const ln = i + 1;
-        const row = document.createElement("div");
-        row.className = "py-line" + (ln === activeLine ? " active" : "");
-        const num = document.createElement("span");
-        num.className = "py-ln";
-        num.textContent = ln;
-        const code = document.createElement("span");
-        appendSyntaxTokens(code, txt);
-        row.appendChild(num);
-        row.appendChild(code);
-        box.appendChild(row);
+      if (box._linesRef !== lines) {
+        box._linesRef = lines;
+        box.innerHTML = "";
+        lines.forEach((txt, i) => {
+          const ln = i + 1;
+          const row = document.createElement("div");
+          row.className = "py-line" + (ln === activeLine ? " active" : "");
+          const num = document.createElement("span");
+          num.className = "py-ln";
+          num.textContent = ln;
+          const code = document.createElement("span");
+          appendSyntaxTokens(code, txt);
+          row.appendChild(num);
+          row.appendChild(code);
+          box.appendChild(row);
+        });
+        return;
+      }
+      Array.from(box.children).forEach((row, i) => {
+        row.classList.toggle("active", i + 1 === activeLine);
       });
     }
 
@@ -1088,6 +1102,8 @@
       $("#fact-res").textContent = resStr;
       $("#fact-rec-cnt").textContent = `${data.recursive.total_calls} marta`;
       $("#fact-iter-cnt").textContent = `${data.iterative.iterations} qadam`;
+      $("#fact-stack").innerHTML = "";
+      $("#fact-iter").innerHTML = "";
       renderFact();
     }
 
@@ -1097,34 +1113,57 @@
       $("#fact-status").textContent = `Qadam ${fact.idx + 1}/${fact.rec.length}: ${s.message}`;
 
       const stackEl = $("#fact-stack");
-      stackEl.innerHTML = "";
       if (s.stack.length === 0) {
         stackEl.innerHTML = `<div class="empty-msg">Stek bo‘shadi. Yakuniy natija: ${s.value}</div>`;
       } else {
+        const empty = stackEl.querySelector(".empty-msg");
+        if (empty) empty.remove();
+        const existingMap = new Map();
+        Array.from(stackEl.querySelectorAll(".frame-item[data-k]")).forEach((el) => {
+          existingMap.set(el.dataset.k, el);
+        });
+        const neededKeys = new Set(s.stack.map((f) => String(f.n)));
+        existingMap.forEach((el, key) => {
+          if (!neededKeys.has(key)) el.remove();
+        });
         s.stack.forEach((f) => {
-          const div = document.createElement("div");
-          div.className = `frame-item ${f.status}`;
+          const key = String(f.n);
           const badge =
             f.status === "kutmoqda"
               ? "kutyapti"
               : f.status === "tayanch"
               ? "eng oxiri = 1"
               : `javob = ${f.result}`;
-          div.innerHTML = `<strong>${f.n}!</strong><span class="tag">${badge}</span>`;
-          stackEl.appendChild(div);
+          let div = existingMap.get(key);
+          if (!div) {
+            div = document.createElement("div");
+            div.dataset.k = key;
+            div.className = `frame-item enter ${f.status}`;
+            div.innerHTML = `<strong>${f.n}!</strong><span class="tag">${badge}</span>`;
+            stackEl.appendChild(div);
+          } else {
+            div.className = `frame-item ${f.status}`;
+            div.querySelector(".tag").textContent = badge;
+          }
         });
       }
 
-      // Show only iterative steps up to proportional progress
+      // Show only iterative steps up to proportional progress without recreating existing rows
       const iterEl = $("#fact-iter");
-      iterEl.innerHTML = "";
       const ratio = fact.idx / Math.max(1, fact.rec.length - 1);
       const shownCount = Math.max(1, Math.round(ratio * fact.itr.length));
-      fact.itr.slice(0, shownCount).forEach((step, i) => {
+      while (iterEl.children.length > shownCount) {
+        iterEl.lastElementChild.remove();
+      }
+      for (let i = iterEl.children.length; i < shownCount; i++) {
+        const step = fact.itr[i];
         const div = document.createElement("div");
-        div.className = "frame-item" + (i === shownCount - 1 ? " hisoblandi" : "");
+        div.className = "frame-item enter";
         div.innerHTML = `<span>${step.message}</span><span class="tag">${step.result}</span>`;
         iterEl.appendChild(div);
+      }
+      Array.from(iterEl.children).forEach((el, i) => {
+        el.classList.toggle("hisoblandi", i === shownCount - 1);
       });
 
       const recLine =
@@ -1198,6 +1237,7 @@
         b.textContent = `F(${item.k}) — ${item.count} marta qayta hisoblandi`;
         repEl.appendChild(b);
       });
+      buildFibDom();
       renderFib();
     }
 
@@ -1220,7 +1260,7 @@
       return { pos, leaves: Math.max(1, leafX) };
     }
 
-    function renderFib() {
+    function buildFibDom() {
       if (!fib.tree) return;
       const nodes = fib.tree.nodes;
       const { pos, leaves } = layoutTree(nodes);
@@ -1238,12 +1278,13 @@
       svg.innerHTML = "";
       const ns = "http://www.w3.org/2000/svg";
 
-      const seenK = new Set();
       nodes.forEach((node) => {
-        if (node.id >= fib.visible || node.parent_id === null) return;
+        if (node.parent_id === null) return;
         const p = pos[node.parent_id];
         const c = pos[node.id];
         const line = document.createElementNS(ns, "line");
+        line.setAttribute("class", "svg-edge");
+        line.dataset.edgeTo = String(node.id);
         line.setAttribute("x1", padX + p.x * gapX);
         line.setAttribute("y1", padY + p.y * gapY);
         line.setAttribute("x2", padX + c.x * gapX);
@@ -1253,28 +1294,28 @@
         svg.appendChild(line);
       });
 
+      const seenK = new Set();
       nodes.forEach((node) => {
-        if (node.id >= fib.visible) return;
         const isDuplicate = seenK.has(node.k);
         seenK.add(node.k);
-        const isCurrent = node.id === fib.visible - 1;
         const p = pos[node.id];
         const cx = padX + p.x * gapX;
         const cy = padY + p.y * gapY;
-
-        const stroke = isCurrent ? "#ffffff" : isDuplicate ? "#fb7185" : "#38bdf8";
+        const baseStroke = isDuplicate ? "#fb7185" : "#38bdf8";
         const fill = isDuplicate ? "rgba(251,113,133,0.22)" : "rgba(56,189,248,0.18)";
 
         const g = document.createElementNS(ns, "g");
-        if (isCurrent) g.setAttribute("class", "svg-node");
+        g.setAttribute("class", "svg-node");
+        g.dataset.nodeId = String(node.id);
+        g.dataset.baseStroke = baseStroke;
 
         const circle = document.createElementNS(ns, "circle");
         circle.setAttribute("cx", cx);
         circle.setAttribute("cy", cy);
         circle.setAttribute("r", "21");
         circle.setAttribute("fill", fill);
-        circle.setAttribute("stroke", stroke);
-        circle.setAttribute("stroke-width", isCurrent ? "3" : "2");
+        circle.setAttribute("stroke", baseStroke);
+        circle.setAttribute("stroke-width", "2");
         g.appendChild(circle);
 
         const t1 = document.createElementNS(ns, "text");
@@ -1298,6 +1339,49 @@
         svg.appendChild(g);
       });
 
+      const varsEl = $("#fib-vars");
+      varsEl.innerHTML = "";
+      [
+        { name: "a", cls: "" },
+        { name: "b", cls: "" },
+        { name: "yangi = a+b", cls: " yangi" },
+      ].forEach((v) => {
+        const box = document.createElement("div");
+        box.className = "fib-var-box" + v.cls;
+        box.innerHTML = `<div class="fib-var-name">${v.name}</div><div class="fib-var-val">-</div>`;
+        varsEl.appendChild(box);
+      });
+
+      $("#fib-iter-steps").innerHTML = "";
+
+      const seqEl = $("#fib-seq");
+      seqEl.innerHTML = "";
+      fib.itr.sequence.forEach((val, idx) => {
+        const box = document.createElement("div");
+        box.className = "seq-box";
+        box.textContent = `F(${idx}) = ${val}`;
+        seqEl.appendChild(box);
+      });
+    }
+
+    function renderFib() {
+      if (!fib.tree) return;
+      const nodes = fib.tree.nodes;
+      const svg = $("#fib-svg");
+      svg.querySelectorAll(".svg-edge").forEach((line) => {
+        const id = Number(line.dataset.edgeTo);
+        line.style.opacity = id < fib.visible ? "1" : "0";
+      });
+      svg.querySelectorAll(".svg-node").forEach((g) => {
+        const id = Number(g.dataset.nodeId);
+        const visible = id < fib.visible;
+        const isCurrent = id === fib.visible - 1;
+        g.style.opacity = visible ? "1" : "0";
+        const circle = g.querySelector("circle");
+        circle.setAttribute("stroke", isCurrent ? "#ffffff" : g.dataset.baseStroke);
+        circle.setAttribute("stroke-width", isCurrent ? "3" : "2");
+      });
+
       const cur = nodes[fib.visible - 1];
       $("#fib-status").textContent =
         `Chaqiruv (funksiya ishladi) ${fib.visible}/${nodes.length}: F(${cur.k}) = ${cur.value}` +
@@ -1312,18 +1396,12 @@
       const curIter = iterSteps[iterIdx] || { step: 0, a: 0, b: 1, yangi: null, next_a: 0, next_b: 1 };
       const iterFinished = iterIdx === iterSteps.length - 1;
 
-      const varsEl = $("#fib-vars");
-      varsEl.innerHTML = "";
-      [
-        { name: "a", val: curIter.a, cls: "" },
-        { name: "b", val: curIter.b, cls: "" },
-        { name: "yangi = a+b", val: curIter.yangi !== null ? curIter.yangi : "-", cls: " yangi" },
-      ].forEach((v) => {
-        const box = document.createElement("div");
-        box.className = "fib-var-box" + v.cls;
-        box.innerHTML = `<div class="fib-var-name">${v.name}</div><div class="fib-var-val">${v.val}</div>`;
-        varsEl.appendChild(box);
-      });
+      const valEls = $("#fib-vars").querySelectorAll(".fib-var-val");
+      if (valEls.length === 3) {
+        valEls[0].textContent = curIter.a;
+        valEls[1].textContent = curIter.b;
+        valEls[2].textContent = curIter.yangi !== null ? curIter.yangi : "-";
+      }
 
       const shiftEl = $("#fib-shift");
       if (curIter.yangi === null) {
@@ -1335,25 +1413,27 @@
       }
 
       const iterListEl = $("#fib-iter-steps");
-      iterListEl.innerHTML = "";
-      iterSteps.slice(0, iterIdx + 1).forEach((st, i) => {
+      const targetLen = iterIdx + 1;
+      while (iterListEl.children.length > targetLen) {
+        iterListEl.lastElementChild.remove();
+      }
+      for (let i = iterListEl.children.length; i < targetLen; i++) {
+        const st = iterSteps[i];
         const row = document.createElement("div");
-        row.className = "frame-item" + (i === iterIdx ? " hisoblandi" : "");
+        row.className = "frame-item enter";
         const tag = st.yangi !== null ? `a=${st.next_a}` : "boshlanish";
         row.innerHTML = `<span>${st.message}</span><span class="tag">${tag}</span>`;
         iterListEl.appendChild(row);
+      }
+      Array.from(iterListEl.children).forEach((el, i) => {
+        el.classList.toggle("hisoblandi", i === iterIdx);
       });
       iterListEl.scrollTop = iterListEl.scrollHeight;
 
-      const seqEl = $("#fib-seq");
-      seqEl.innerHTML = "";
       const iterDone = iterIdx + 1;
-      fib.itr.sequence.forEach((val, idx) => {
-        const box = document.createElement("div");
-        const isDone = idx < iterDone;
-        box.className = "seq-box" + (isDone ? " done" : "") + (idx === iterDone - 1 ? " now" : "");
-        box.textContent = `F(${idx}) = ${val}`;
-        seqEl.appendChild(box);
+      Array.from($("#fib-seq").children).forEach((box, idx) => {
+        box.classList.toggle("done", idx < iterDone);
+        box.classList.toggle("now", idx === iterDone - 1);
       });
 
       const fibRecLine = cur.k <= 1 ? 3 : 4;
@@ -1487,16 +1567,23 @@
 
     function renderHanoiLog(items) {
       const box = $("#hanoi-log");
-      box.innerHTML = "";
       if (items.length === 0) {
         box.innerHTML = `<div class="empty-msg" style="margin-top:90px;">Hali harakat bajarilmadi. "Keyingi" yoki "Boshlash" ni bosing.</div>`;
         return;
       }
-      items.forEach((text, i) => {
+      const empty = box.querySelector(".empty-msg");
+      if (empty) empty.remove();
+      while (box.children.length > items.length) {
+        box.lastElementChild.remove();
+      }
+      for (let i = box.children.length; i < items.length; i++) {
         const div = document.createElement("div");
-        div.className = "log-item" + (i === items.length - 1 ? " latest" : "");
-        div.textContent = text;
+        div.className = "log-item enter";
+        div.textContent = items[i];
         box.appendChild(div);
+      }
+      Array.from(box.children).forEach((el, i) => {
+        el.classList.toggle("latest", i === items.length - 1);
       });
       box.scrollTop = box.scrollHeight;
     }
