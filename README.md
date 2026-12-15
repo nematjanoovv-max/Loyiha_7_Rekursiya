@@ -2,6 +2,8 @@
 
 **Ma'lumotlar tuzilmasi va algoritmlar** fani bo'yicha interaktiv vizual va Python loyihasi.
 
+**Jonli havola (Vercel):** [https://loyiha-7-rekursiya.vercel.app](https://loyiha-7-rekursiya.vercel.app)
+
 ## Loyiha tuzilishi
 
 - `algorithms/factorial.py` — Faktorial (rekursiv, iterativ va stek qadamlari izi)
