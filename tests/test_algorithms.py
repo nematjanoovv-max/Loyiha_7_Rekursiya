@@ -53,6 +53,9 @@ class TestAlgorithms(unittest.TestCase):
         self.assertEqual(tree["counts"]["2"], 3)
         itr = trace_fib_iterative(5)
         self.assertEqual(itr["sequence"], [0, 1, 1, 2, 3, 5])
+        self.assertEqual(itr["result"], 5)
+        self.assertEqual(itr["steps"][-1]["next_a"], 5)
+        self.assertEqual(itr["steps"][1]["yangi"], 1)
 
     def test_hanoi_valid_and_equal_moves(self) -> None:
         for n in range(1, 6):

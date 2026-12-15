@@ -96,44 +96,48 @@ def trace_fib_tree(n):
 
 
 def trace_fib_iterative(n):
-    """Simulyator uchun iterativ Fibonachchi ketma-ketligini yig'adi."""
+    """Simulyator uchun iterativ Fibonachchi qadamlarini (a, b, yangi) yig'adi."""
     if n < 0 or n > 30:
         raise ValueError("Vizualizatsiya uchun n 0 dan 30 gacha bo'lishi kerak.")
 
-    if n == 0:
-        return {
-            "n": 0,
-            "result": 0,
-            "total_steps": 1,
-            "sequence": [0],
-            "steps": [{"i": 0, "a": 0, "b": 0, "current": 0, "message": "F(0) = 0"}],
-        }
-
-    ketma_ketlik = [0, 1]
-    qadamlar = [
-        {"i": 0, "a": 0, "b": 1, "current": 0, "message": "Boshlanish: F(0) = 0"},
-        {"i": 1, "a": 0, "b": 1, "current": 1, "message": "Boshlanish: F(1) = 1"},
-    ]
-
     a = 0
     b = 1
-    for i in range(2, n + 1):
+    ketma_ketlik = [0]
+    qadamlar = [{
+        "step": 0,
+        "i": None,
+        "a": a,
+        "b": b,
+        "yangi": None,
+        "next_a": a,
+        "next_b": b,
+        "current": 0,
+        "message": "Boshlanishi: a = 0, b = 1",
+    }]
+
+    for i in range(n):
         yangi = a + b
+        keyingi_a = b
+        keyingi_b = yangi
         qadamlar.append({
+            "step": i + 1,
             "i": i,
             "a": a,
             "b": b,
-            "current": yangi,
-            "message": f"F({i}) = {b} + {a} = {yangi}",
+            "yangi": yangi,
+            "next_a": keyingi_a,
+            "next_b": keyingi_b,
+            "current": keyingi_a,
+            "message": f"{i + 1}-qadam: {a} + {b} = {yangi}  →  a={keyingi_a}, b={keyingi_b}",
         })
-        ketma_ketlik.append(yangi)
-        a = b
-        b = yangi
+        ketma_ketlik.append(keyingi_a)
+        a = keyingi_a
+        b = keyingi_b
 
     return {
         "n": n,
-        "result": ketma_ketlik[-1],
-        "total_steps": len(qadamlar),
+        "result": a,
+        "total_steps": n,
         "sequence": ketma_ketlik,
         "steps": qadamlar,
     }
