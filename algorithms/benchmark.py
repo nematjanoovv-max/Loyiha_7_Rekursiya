@@ -42,7 +42,7 @@ def run_benchmarks():
             "recursive_ms": rek_ms,
             "iterative_ms": iter_ms,
             "recursive_calls": chaqiruvlar,
-            "iterative_steps": max(1, n - 1),
+            "iterative_steps": n,
         })
 
     xanoy_jadval = []

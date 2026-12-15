@@ -851,17 +851,31 @@
     <!-- 4. BENCHMARK -->
     <section id="tab-benchmark" class="panel">
       <div class="card explain-card">
-        <h3 class="col-title">Nega rekursiv Fibonachchi sekin?</h3>
-        <p style="margin: 6px 0 0; font-size: 0.92rem;">
-          Chunki oddiy rekursiya oldin topgan sonini eslab qolmaydi. Bitta sonni minglab marta boshidan hisoblaydi. Oddiy sikl esa har bir sonni faqat 1 marta hisoblaydi.
+        <h3 class="col-title">Bir qarashda taqqoslash: qachon qaysi biri tez va qulay?</h3>
+        <div class="three-mini" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-top:10px;">
+          <div style="background:rgba(15,23,42,0.55); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+            <strong style="color:var(--blue);">1. Faktorial (n!)</strong>
+            <p style="margin:4px 0 0; font-size:0.86rem; color:var(--muted);">Ikkalasi ham tez, lekin rekursiya <strong>n</strong> ta xotira qutisi (stek) ochadi, oddiy sikl esa xotira yemaydi.</p>
+          </div>
+          <div style="background:rgba(15,23,42,0.55); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+            <strong style="color:var(--red);">2. Fibonachchi (F(n))</strong>
+            <p style="margin:4px 0 0; font-size:0.86rem; color:var(--muted);">Rekursiya bitta sonni millionlab marta <strong>qayta hisoblab sekinlashadi</strong>. Oddiy sikl esa bir zumda topadi!</p>
+          </div>
+          <div style="background:rgba(15,23,42,0.55); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+            <strong style="color:var(--green);">3. Xanoy minorasi</strong>
+            <p style="margin:4px 0 0; font-size:0.86rem; color:var(--muted);">Ikkala usul ham bir xil <strong>2ⁿ - 1</strong> harakat qiladi, ammo rekursiv kodi juda qisqa va tushunarli.</p>
+          </div>
+        </div>
+        <p class="col-sub" style="margin:10px 0 0;">
+          <strong>Eslatma:</strong> <code>ms</code> = millisekund (1 soniyaning 1000 dan 1 qismi). Son qancha kichik bo‘lsa, dastur shuncha <strong>tez</strong> ishlagan bo‘ladi.
         </p>
       </div>
 
       <div class="card">
         <div class="controls" style="justify-content: space-between; margin-bottom: 10px;">
           <div>
-            <h3 class="col-title" style="margin:0;">Fibonachchi tezligi</h3>
-            <p class="col-sub" style="margin:2px 0 0;">Son kattalashganda rekursiya qanchalik sekinlashishini ko‘ring</p>
+            <h3 class="col-title" style="margin:0;">Fibonachchi tezligi: Rekursiya vs Oddiy sikl</h3>
+            <p class="col-sub" style="margin:2px 0 0;">n kattalashganda rekursiya millionlab marta qayta hisoblaydi, sikl esa atigi n ta qadamda tugaydi</p>
           </div>
           <button class="btn btn-primary" id="bench-run">Qayta tekshirish</button>
         </div>
@@ -870,11 +884,13 @@
 
       <div class="two-col">
         <div class="card">
-          <h3 class="col-title">Faktorial</h3>
+          <h3 class="col-title">Faktorial: Xotira va vaqt</h3>
+          <p class="col-sub">Ikkalasi ham deyarli bir xil tezlikda, lekin sikl stek qutisi ochmaydi.</p>
           <div id="bench-fact-wrap"></div>
         </div>
         <div class="card">
-          <h3 class="col-title">Xanoy minorasi</h3>
+          <h3 class="col-title">Xanoy minorasi: Harakatlar soni</h3>
+          <p class="col-sub">Ikkala usul ham aynan 2ⁿ - 1 marta disk ko‘chiradi.</p>
           <div id="bench-hanoi-wrap"></div>
         </div>
       </div>
@@ -1592,30 +1608,36 @@
         benchLoaded = true;
         const maxCalls = Math.max(...data.fibonacci.map((r) => r.recursive_calls), 1);
 
-        let fibHtml = `<table><thead><tr><th>n</th><th>Necha marta hisoblandi</th><th>Rekursiya</th><th>Sikl</th></tr></thead><tbody>`;
+        let fibHtml = `<table><thead><tr><th>n</th><th>Rekursiya (chaqiruvlar)</th><th>Oddiy sikl (qadam)</th><th>Rekursiya vaqti</th><th>Sikl vaqti</th><th>Farq</th></tr></thead><tbody>`;
         data.fibonacci.forEach((r) => {
           const pct = Math.max(2, Math.round((r.recursive_calls / maxCalls) * 100));
+          const ratio = r.iterative_ms > 0 ? Math.round(r.recursive_ms / r.iterative_ms) : 0;
+          const badge = ratio >= 2
+            ? `<span style="color:var(--green); font-weight:700;">Sikl ~${ratio.toLocaleString("en-US")}× tez</span>`
+            : `<span style="color:var(--muted);">deyarli teng</span>`;
           fibHtml += `<tr>
-            <td><strong>${r.n}</strong></td>
+            <td><strong>F(${r.n})</strong></td>
             <td>
-              ${r.recursive_calls.toLocaleString("en-US")} marta
+              <span style="color:var(--red); font-weight:600;">${r.recursive_calls.toLocaleString("en-US")} marta</span>
               <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:var(--red)"></div></div>
             </td>
+            <td style="color:var(--green); font-weight:600;">${r.iterative_steps} qadam</td>
             <td style="color:var(--red)">${r.recursive_ms} ms</td>
             <td style="color:var(--green)">${r.iterative_ms} ms</td>
+            <td>${badge}</td>
           </tr>`;
         });
         fibHtml += `</tbody></table>`;
         $("#bench-fib-wrap").innerHTML = fibHtml;
 
         $("#bench-fact-wrap").innerHTML =
-          `<table><thead><tr><th>n</th><th>Rekursiya</th><th>Sikl</th></tr></thead><tbody>` +
-          data.factorial.map((r) => `<tr><td>${r.n}</td><td>${r.recursive_ms} ms</td><td>${r.iterative_ms} ms</td></tr>`).join("") +
+          `<table><thead><tr><th>n!</th><th>Rekursiya (chaqiruv / vaqt)</th><th>Oddiy sikl (qadam / vaqt)</th></tr></thead><tbody>` +
+          data.factorial.map((r) => `<tr><td><strong>${r.n}!</strong></td><td>${r.recursive_calls} marta · ${r.recursive_ms} ms</td><td style="color:var(--green)">${r.iterative_steps} qadam · ${r.iterative_ms} ms</td></tr>`).join("") +
           `</tbody></table>`;
 
         $("#bench-hanoi-wrap").innerHTML =
-          `<table><thead><tr><th>Disk</th><th>Ko‘chirishlar (qadam)</th><th>Rekursiya</th><th>Sikl</th></tr></thead><tbody>` +
-          data.hanoi.map((r) => `<tr><td>${r.n}</td><td>${r.moves.toLocaleString("en-US")}</td><td>${r.recursive_ms} ms</td><td>${r.iterative_ms} ms</td></tr>`).join("") +
+          `<table><thead><tr><th>Disk</th><th>Ko‘chirishlar (2ⁿ - 1)</th><th>Rekursiya</th><th>Sikl</th></tr></thead><tbody>` +
+          data.hanoi.map((r) => `<tr><td><strong>${r.n} ta</strong></td><td>${r.moves.toLocaleString("en-US")} harakat</td><td>${r.recursive_ms} ms</td><td>${r.iterative_ms} ms</td></tr>`).join("") +
           `</tbody></table>`;
       } catch (err) {
         $("#bench-fib-wrap").innerHTML = `<p style="color:var(--red)">Xatolik: ${err.message}</p>`;
