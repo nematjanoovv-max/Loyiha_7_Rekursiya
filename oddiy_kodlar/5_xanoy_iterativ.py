@@ -11,7 +11,7 @@ for q in range(2**n - 1):
     a, b = tartib[q % 3]
     if len(u[b]) == 0 or (len(u[a]) > 0 and u[a][-1] < u[b][-1]):
         u[b].append(u[a].pop())
-        print(a, "->", b)
+        print(a, "dan", b, "ga")
     else:
         u[a].append(u[b].pop())
-        print(b, "->", a)
+        print(b, "dan", a, "ga")

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7-mavzu: Rekursiya Simulyatori</title>
+  <title>7-mavzu: Rekursiya loyihasi</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -666,7 +666,7 @@
   <div class="wrap">
     <header class="topbar">
       <div>
-        <h1>7-mavzu: Rekursiya Simulyatori</h1>
+        <h1>7-mavzu: Rekursiya loyihasi</h1>
         <p>Oddiy va qadamma-qadam ko‘rish</p>
       </div>
       <div class="pill-input">
@@ -706,9 +706,10 @@
         <div class="step-banner" id="fact-status">Yuklanmoqda...</div>
         <div class="summary-strip">
           <span>Natija: <strong id="fact-res">-</strong></span>
-          <span>Rekursiya: <strong id="fact-rec-cnt">-</strong></span>
-          <span>Oddiy sikl: <strong id="fact-iter-cnt">-</strong></span>
+          <span>Rekursiya (funksiya o‘zini chaqirdi): <strong id="fact-rec-cnt">-</strong></span>
+          <span>Oddiy sikl (aylanish): <strong id="fact-iter-cnt">-</strong></span>
         </div>
+        <p class="col-sub" style="margin:6px 0 0;">Izoh: <strong>Chaqiruv (marta)</strong> — funksiya o‘zini necha marta chaqirgani; <strong>Qadam</strong> — sikl necha marta aylangani yoki animatsiyadagi bitta harakat.</p>
       </div>
 
       <div class="two-col">
@@ -747,9 +748,10 @@
         <div class="step-banner" id="fib-status">Yuklanmoqda...</div>
         <div class="summary-strip">
           <span>Natija F(n): <strong id="fib-res">-</strong></span>
-          <span>Rekursiya: <strong id="fib-rec-cnt" style="color:var(--red)">-</strong></span>
-          <span>Oddiy sikl: <strong id="fib-iter-cnt" style="color:var(--green)">-</strong></span>
+          <span>Rekursiya (funksiya chaqirildi): <strong id="fib-rec-cnt" style="color:var(--red)">-</strong></span>
+          <span>Oddiy sikl (aylanish): <strong id="fib-iter-cnt" style="color:var(--green)">-</strong></span>
         </div>
+        <p class="col-sub" style="margin:6px 0 0;">Izoh: <strong>Chaqiruv</strong> — funksiya o‘zini ishga tushirishi; <strong>Qadam</strong> — oddiy siklning bitta aylanishi.</p>
         <div class="repeat-summary" id="fib-repeats"></div>
       </div>
 
@@ -806,8 +808,8 @@
         </div>
         <div class="step-banner" id="hanoi-status">Yuklanmoqda...</div>
         <div class="summary-strip">
-          <span>Qadam: <strong id="hanoi-step">0</strong></span>
-          <span>Eng kam qadam: <strong id="hanoi-total">7</strong></span>
+          <span>Bajarilgan harakat (qadam): <strong id="hanoi-step">0</strong></span>
+          <span>Eng kam harakat: <strong id="hanoi-total">7</strong></span>
         </div>
       </div>
 
@@ -838,8 +840,8 @@
         </div>
 
         <div class="card">
-          <h3 class="col-title">Qadamlar va kod</h3>
-          <p class="col-sub">Shu paytgacha bajarilgan qadamlar.</p>
+          <h3 class="col-title">Harakatlar va kod</h3>
+          <p class="col-sub">Shu paytgacha bajarilgan disk ko‘chirishlari.</p>
           <div class="log-box" id="hanoi-log" style="height:175px;"></div>
           <div class="py-code" id="hanoi-code"></div>
         </div>
@@ -926,10 +928,10 @@
       hanoi_rec: [
         "def xanoy(n, A, C, B):",
         "    if n == 1:             # 1 ta disk qolganda",
-        "        print(A, '->', C)",
+        "        print('Disk 1 ni', A, 'dan', C, \"ga ko'chir\")",
         "        return",
         "    xanoy(n - 1, A, B, C)  # tepasini B ga",
-        "    print(A, '->', C)      # kattasini C ga",
+        "    print('Disk', n, 'ni', A, 'dan', C, \"ga ko'chir\")",
         "    xanoy(n - 1, B, C, A)  # B dagini C ga",
         "n = int(input('Disklar: '))",
         "xanoy(n, 'A', 'C', 'B')",
@@ -944,9 +946,9 @@
         "for q in range(2**n - 1):",
         "    a, b = tartib[q % 3]",
         "    if len(u[b]) == 0 or (len(u[a]) > 0 and u[a][-1] < u[b][-1]):",
-        "        u[b].append(u[a].pop()); print(a, '->', b)",
+        "        u[b].append(u[a].pop()); print(a, 'dan', b, 'ga')",
         "    else:",
-        "        u[a].append(u[b].pop()); print(b, '->', a)",
+        "        u[a].append(u[b].pop()); print(b, 'dan', a, 'ga')",
       ],
     };
 
@@ -1279,7 +1281,7 @@
 
       const cur = nodes[fib.visible - 1];
       $("#fib-status").textContent =
-        `Chaqiruv ${fib.visible}/${nodes.length}: F(${cur.k}) = ${cur.value}` +
+        `Chaqiruv (funksiya ishladi) ${fib.visible}/${nodes.length}: F(${cur.k}) = ${cur.value}` +
         (cur.repeat_total > 1 ? ` — bu son daraxtda jami ${cur.repeat_total} marta hisoblanadi!` : "");
 
       // Step-by-step iterative loop variables & history (1 step per loop iteration)
@@ -1612,7 +1614,7 @@
           `</tbody></table>`;
 
         $("#bench-hanoi-wrap").innerHTML =
-          `<table><thead><tr><th>Disk</th><th>Qadam</th><th>Rekursiya</th><th>Sikl</th></tr></thead><tbody>` +
+          `<table><thead><tr><th>Disk</th><th>Ko‘chirishlar (qadam)</th><th>Rekursiya</th><th>Sikl</th></tr></thead><tbody>` +
           data.hanoi.map((r) => `<tr><td>${r.n}</td><td>${r.moves.toLocaleString("en-US")}</td><td>${r.recursive_ms} ms</td><td>${r.iterative_ms} ms</td></tr>`).join("") +
           `</tbody></table>`;
       } catch (err) {

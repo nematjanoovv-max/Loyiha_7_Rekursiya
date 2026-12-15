@@ -1,4 +1,4 @@
-"""7-mavzu: Rekursiya Simulyatori uchun mahalliy Python veb-server."""
+"""7-mavzu: Rekursiya loyihasi uchun mahalliy Python veb-server."""
 
 from __future__ import annotations
 
@@ -107,7 +107,7 @@ def main() -> None:
     server = ThreadingHTTPServer((host, port), SimulatorHandler)
     url = f"http://{host}:{port}"
     print("=" * 56)
-    print("  7-mavzu: Rekursiya Vizual Simulyatori ishga tushdi!")
+    print("  7-mavzu: Rekursiya loyihasi ishga tushdi!")
     print(f"  Brauzerda oching: {url}")
     print("  To'xtatish uchun: Ctrl + C")
     print("=" * 56)

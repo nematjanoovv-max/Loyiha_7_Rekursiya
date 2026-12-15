@@ -1,6 +1,6 @@
 # 7-mavzu: Rekursiya — Faktorial, Fibonachchi va Xanoy minorasi
 
-**Ma'lumotlar tuzilmasi va algoritmlar** fani bo'yicha interaktiv vizual simulyator va Python loyihasi.
+**Ma'lumotlar tuzilmasi va algoritmlar** fani bo'yicha interaktiv vizual va Python loyihasi.
 
 ## Loyiha tuzilishi
 
@@ -8,7 +8,7 @@
 - `algorithms/fibonacci.py` — Fibonachchi (rekursiv, iterativ va chaqiruvlar daraxti)
 - `algorithms/hanoi.py` — Xanoy minorasi (rekursiv va iterativ yechimlar)
 - `algorithms/benchmark.py` — Real vaqt va qadamlar sonini o'lchash moduli
-- `public/index.html` — Brauzerda ishlaydigan qadam-ba-qadam vizual simulyator
+- `public/index.html` — Brauzerda ishlaydigan qadam-ba-qadam vizual loyiha sahifasi
 - `app.py` — Standart Python HTTP server (`http://127.0.0.1:8000`)
 - `cli.py` — Konsol (terminal) menyuli versiya
 - `api/index.py` & `vercel.json` — Vercel serverless deploy uchun moslama
@@ -17,7 +17,7 @@
 
 Hech qanday qo'shimcha kutubxona o'rnatish shart emas (100% standart Python 3):
 
-1. **Vizual simulyatorni ochish:**
+1. **Veb-loyihani ochish:**
    ```bash
    python3 app.py
    ```
