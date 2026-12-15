@@ -1050,6 +1050,9 @@
     let benchLoaded = false;
     $$(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        stopFact();
+        stopFib();
+        stopHanoi();
         $$(".tab-btn").forEach((b) => b.classList.remove("active"));
         $$(".panel").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
